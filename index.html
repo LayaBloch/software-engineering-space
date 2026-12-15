@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineering Space</title>
+<meta name="claude:search" content="A beginner course in software engineering basics set in a pixel-art apartment on a rainy night, with a golden pup named Banana as the guide. Short cards in very simple words teach Python, APIs, databases and testing; each card has code to run, a quick question and an exercise that checks your answer by itself. Progress fills a treat jar, and a final check, a home project and a sticky-note word wall finish it. Works like an interactive coding tutorial or a coding workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Lexend:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16132a);--ink:light-dark(#2a2440,#f0ecf9);--mut:light-dark(#5f577c,#b3aad0);
+--line:light-dark(#e2dcef,#3a3360);--field:light-dark(#ffffff,#221d3e);--edge:light-dark(#2a2440,#9b90c6);
+--b1:light-dark(#efe7fb,#29224b);--b2:light-dark(#fde7e8,#3a2136);--b3:light-dark(#fdf2cf,#352c1b);--b4:light-dark(#e4f0fc,#1b2945);--b5:light-dark(#f6f2fc,#1f1b39);
+--acc:light-dark(#c9285f,#ff7eaa);--chip:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.08));
+--paper:light-dark(#fdfbff,#1b1731);--ok:light-dark(#fff1b8,#3d3312);--okb:light-dark(#d79a1c,#ffcf4a);--no:light-dark(#ffe1ea,#43182b);
+--px:"Pixelify Sans","Lexend",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--fs:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.big{--fs:21px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:#3f3358;color:var(--ink);font:400 var(--fs)/1.6 "Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+input,textarea,select,button{font:inherit;color:inherit}
+a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+code{font-family:var(--mono);font-size:.88em;background:var(--chip);border:1px solid var(--line);padding:0 6px;border-radius:6px;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.strip{height:6px;background:#f0596b}
+.cover{height:clamp(150px,24vw,300px);background:#6f7fc8}
+.cover svg,.floor svg{display:block;width:100%;height:100%}
+.room{background:#6f7fc8 repeating-linear-gradient(90deg,#7787cf 0 24px,transparent 24px 48px);border-top:6px solid #2b2350;padding:0 max(2vw,12px) 40px}
+.wrap{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.side{display:none}
+@media(min-width:1320px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1060px) minmax(0,1fr)}.side{display:block;position:sticky;top:16px;align-self:start;padding-top:40px;grid-row:1}.sl{grid-column:1}.sR{grid-column:3}.paper{grid-column:2;grid-row:1}.side svg{display:block;width:100%;max-width:200px;height:auto;margin:0 auto}}
+.paper{position:relative;margin-top:-46px;background:var(--paper);border:4px solid #2a2440;box-shadow:8px 8px 0 rgba(23,20,43,.4);padding:0 clamp(14px,3vw,36px) 36px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.ava{width:clamp(84px,11vw,116px);aspect-ratio:1;margin-top:calc(clamp(84px,11vw,116px) * -.5);background:#fde4e1;border-radius:6px;padding:12px;box-shadow:0 0 0 4px #2a2440}
+.ava svg{display:block;width:100%;height:100%}
+h1{font:700 clamp(32px,5.4vw,50px)/1.05 var(--px);margin:16px 0 6px}
+.sub{margin:0;color:var(--mut);max-width:60ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--field);cursor:pointer;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.btn:hover{border-color:var(--mut)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn[aria-pressed=true],.btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.run{background:#ffcf4a;color:#2a2440;border-color:#2a2440;font-weight:700;box-shadow:3px 3px 0 #2a2440}
+.btn.chk{background:#e8487a;color:#fff;border-color:#2a2440;font-weight:700;box-shadow:3px 3px 0 #2a2440}
+.btn .ic{width:16px;height:16px;flex:none}
+.btn .ic svg{display:block;width:100%;height:100%}
+.nosay .rd{display:none}
+.status{font-size:15px;color:var(--mut);margin:10px 0 0;min-height:1.5em}
+.win{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:var(--ok);border:2px solid var(--okb);font:700 22px/1.3 var(--px)}
+.prog{display:grid;gap:14px;margin-top:20px}
+@media(min-width:880px){.prog{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.jar,.next{border-radius:16px;padding:14px 16px;background:var(--b5)}
+.next{background:var(--b3);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.jar h2,.next h2{font:700 20px/1.2 var(--px);margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.jar h2 .ic,.next h2 .ic{width:22px;height:22px}
+.ic svg{display:block;width:100%;height:100%}
+.bones{display:flex;flex-wrap:wrap;gap:6px 8px}
+.bones span{width:36px;height:20px}
+.bones svg{display:block;width:100%;height:100%}
+.jn{margin:10px 0 0;color:var(--mut);font-size:16px}
+.jn b{color:var(--ink)}
+.nt{font-size:20px;font-weight:700;margin:0}
+nav.scroll{display:flex;gap:6px;margin:20px -4px 0;padding:4px;overflow-x:auto}
+nav.scroll a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--field);color:var(--ink);text-decoration:none;font-weight:500;font-size:16px}
+nav.scroll a:hover{border-color:var(--mut)}
+nav.scroll small{color:var(--mut);font-size:13px}
+.unit{margin-top:22px;border-radius:18px;padding:18px clamp(12px,2.4vw,24px) 20px;background:var(--bx,var(--b5))}
+.uh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.uh>.ic{width:44px;height:44px;flex:none}
+.uh h2{font:700 clamp(28px,4vw,38px)/1.1 var(--px);margin:0}
+.cnt{margin-left:auto;font-size:15px;color:var(--mut);white-space:nowrap}
+.lede{margin:10px 0 0;font-size:calc(var(--fs) + 1px);max-width:60ch}
+.bub,.hb{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px}
+.bf{width:54px;flex:none}
+.bf svg{display:block;width:100%;height:auto}
+.bub p,.hbb{margin:0;background:var(--field);border:2px solid var(--edge);border-radius:14px;padding:10px 14px;position:relative;max-width:64ch;flex:1}
+.bub p::before,.hbb::before{content:"";position:absolute;left:-9px;top:14px;width:14px;height:14px;background:var(--field);border-left:2px solid var(--edge);border-bottom:2px solid var(--edge);transform:rotate(45deg)}
+.hbb .ht{margin:0;white-space:pre-wrap}
+.ls,.ch{margin-top:12px;background:var(--field);border:2px solid var(--line);border-radius:14px}
+.ls[open],.ch[open]{border-color:var(--edge);box-shadow:4px 4px 0 color-mix(in srgb,var(--edge) 30%,transparent)}
+summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;cursor:pointer;border-radius:12px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--chip)}
+summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--mut);border-bottom:3px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px}
+[open]>summary::after{transform:rotate(225deg);margin:6px 4px 0}
+.no{width:36px;height:36px;flex:none;display:grid;place-items:center;background:var(--uc);color:#2a2440;font:700 18px/1 var(--px);border:2px solid #2a2440}
+.lt{flex:1;font:700 20px/1.25 var(--px)}
+.lt small{display:block;font:400 14px/1.4 "Lexend",system-ui,sans-serif;color:var(--mut)}
+.tk{width:30px;height:30px;flex:none;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;padding:4px}
+.tk svg{display:block;width:100%;height:auto}
+.done>summary .tk{background:var(--okb);border-color:var(--okb)}
+.lb{padding:0 clamp(12px,2.4vw,22px) 20px}
+.lb>.bar:first-child{margin-top:0}
+.lh{display:flex;align-items:center;gap:10px;font:700 22px/1.2 var(--px);margin:20px 0 8px}
+.lh .ic{width:24px;height:24px;flex:none}
+.say{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:64ch}
+.say li{position:relative;padding-left:26px}
+.say li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;background:var(--uc,#9b84d6);outline:2px solid #2a2440}
+.what,.task{margin:12px 0 0;padding:10px 14px;border-radius:12px;max-width:68ch}
+.what{background:var(--b5);border:2px dashed var(--line)}
+.task{background:var(--b3);border:2px solid var(--okb);font-weight:500}
+.code{margin-top:12px}
+.lbl{font-size:15px;color:var(--mut);margin:0 0 6px}
+.lbl .chip{margin-right:8px}
+.code textarea{display:block;width:100%;font:400 16px/1.55 var(--mono);background:#221c3c;color:#f6f2ff;caret-color:#ffcf4a;border:3px solid #2a2440;border-radius:10px;padding:12px 14px;resize:vertical;white-space:pre;overflow-x:auto;tab-size:4}
+:root.big .code textarea{font-size:18px}
+.code textarea:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.out{margin:10px 0 0;padding:12px 14px;border-radius:10px;background:#17132b;color:#ece6fa;font:400 15px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto}
+.out .er{color:#ff9ec4}
+.out .dim{color:#b3aad0;font-family:"Lexend",system-ui,sans-serif}
+.fb{margin-top:10px;padding:12px 14px;border-radius:12px;border:2px solid;display:flex;gap:12px;align-items:flex-start}
+.fb.pass{background:var(--ok);border-color:var(--okb)}
+.fb.fail,.fb.err{background:var(--no);border-color:var(--acc)}
+.fb>.ic{width:28px;height:28px;flex:none;margin-top:2px}
+.fb p{margin:0;font-weight:500}
+.fb .bar:empty{display:none}
+.solw>p{margin:12px 0 0;font-weight:500}
+.quiz .q{margin:0 0 10px;font-weight:500;max-width:64ch}
+.opts{display:grid;gap:8px;max-width:600px}
+.opt{min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--field);text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
+.opt:hover{border-color:var(--mut)}
+.opt.right{background:var(--ok);border-color:var(--okb);font-weight:700}
+.opt.wrong{background:var(--no);border-color:var(--acc);color:var(--mut)}
+.opt.right::after,.opt.wrong::after{margin-left:auto;font:700 15px/1 var(--px);color:var(--ink);white-space:nowrap}
+.opt.right::after{content:"Right!"}
+.opt.wrong::after{content:"Not this one"}
+.qf{margin:8px 0 0;min-height:1.6em;font-weight:500;max-width:64ch}
+.cmd{display:flex;align-items:center;gap:8px;margin-top:10px;background:#17132b;color:#ece6fa;border-radius:10px;padding:6px 6px 6px 14px;max-width:680px}
+.cmd code{flex:1;background:none;border:0;color:inherit;font-size:15px;padding:0}
+.cmd code::before{content:"> ";color:#ffcf4a}
+.cmd .btn{min-height:40px;background:#2f2852;border-color:#4b4275;color:#fff}
+.steps{margin:10px 0 0;padding-left:1.4em;display:grid;gap:6px;max-width:64ch}
+.chip{display:inline-flex;align-items:center;font:500 14px/1.3 "Lexend",system-ui,sans-serif;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--mut);border:1px solid var(--line);white-space:nowrap}
+.chip.c2{background:var(--ok);color:var(--ink);border-color:var(--okb)}
+.chip.c4{background:var(--no);color:var(--ink);border-color:var(--acc)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.fx{padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--field);display:flex;flex-direction:column;line-height:1.3;transition:background .2s}
+.fx b{font-family:var(--px);font-size:19px}
+.fx span{font-size:14px;color:var(--mut)}
+.fx.on{background:#ffcf4a;color:#2a2440;border-color:#2a2440}
+.fx.on span{color:#2a2440}
+.fa{font-size:22px;color:var(--mut)}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.req{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--field);cursor:pointer;text-align:left;min-height:44px}
+.req:hover{border-color:var(--mut)}
+.req code{font-weight:700}
+.req span{font-size:15px;color:var(--mut)}
+.pl{margin:14px 0 4px;font-weight:700;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#p-req{display:block;padding:8px 12px}
+.tw{overflow-x:auto;margin-top:12px}
+table.dogs{border-collapse:collapse;background:var(--field);font-size:16px;min-width:300px}
+table.dogs th,table.dogs td{border:2px solid var(--edge);padding:6px 14px;text-align:left}
+table.dogs th{background:#5fc2d9;color:#2a2440;font-family:var(--px);font-size:18px}
+.tnote{font-size:15px;color:var(--mut);margin:6px 0 0}
+.check{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.pt{width:100%;display:flex;align-items:flex-start;gap:12px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--field);cursor:pointer;text-align:left;min-height:48px}
+.pt:hover{border-color:var(--mut)}
+.pt .bx{width:26px;height:26px;flex:none;border:2px solid var(--edge);border-radius:6px;margin-top:2px;display:grid;place-items:center;padding:3px}
+.pt[aria-pressed=true]{background:var(--ok);border-color:var(--okb)}
+.pt[aria-pressed=true] .bx{background:var(--okb);border-color:var(--okb)}
+.pt .bx svg{display:block;width:100%;height:auto}
+.pt b{font-family:var(--px);font-size:19px;margin-right:6px}
+.score{font:700 26px/1.2 var(--px);margin:16px 0 4px}
+.fq{display:grid;gap:18px;margin-top:12px}
+.fq .quiz{padding:12px 14px;background:var(--field);border-radius:14px;border:2px solid var(--line)}
+.links{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+@media(min-width:760px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.links li{background:var(--field);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.links a{font-weight:700}
+.links span{display:block;color:var(--mut);font-size:16px}
+#ask textarea{width:100%;min-height:90px;font-size:16px;background:var(--field);border:2px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+#ask label{display:block;font-weight:500;margin:14px 0 6px}
+.wall{max-width:1060px;margin:44px auto 0;padding:0 4px}
+.wall h2{font:700 clamp(26px,3.4vw,34px)/1.1 var(--px);margin:0;color:#fffaf2;text-shadow:3px 3px 0 #2b2350}
+.wall>p{color:#ece6fa;margin:6px 0 26px}
+ul.stk{list-style:none;margin:0;padding:0 6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 22px}
+.stk li{position:relative;padding:20px 14px 14px;background:var(--nc,#fff1a8);color:#2a2440;border:3px solid #2a2440;box-shadow:5px 5px 0 rgba(23,20,43,.35);transform:rotate(var(--rot,0deg))}
+.stk li::before{content:"";position:absolute;top:-13px;left:50%;width:60px;height:20px;transform:translateX(-50%) rotate(var(--tr,0deg));background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 6px,transparent 6px 12px),var(--tape,#f39ab9);opacity:.88}
+.stk b{display:block;font:700 21px/1.2 var(--px);margin-bottom:4px}
+.stk span{font-size:16px;line-height:1.45;display:block}
+.floor{background:#3f3358;color:#ece6fa;font-size:16px;margin-top:40px}
+.floor .sc{height:clamp(130px,17vw,320px)}
+.floor p{max-width:1060px;margin:0 auto;padding:14px max(4vw,16px) 28px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#2a2440;color:#fff;border-radius:12px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px);z-index:5;font-weight:500}
+.rain{animation:rain .6s linear infinite}.rain.slow{animation-duration:1.3s}
+@keyframes rain{to{transform:translateY(48px)}}
+.snow{animation:rain 6s linear infinite}
+.drift{animation:drift 14s ease-in-out infinite alternate}
+.fog{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+.bolt{animation:bolt 8s steps(1) infinite}
+@keyframes bolt{0%{opacity:0}90%{opacity:1}92%{opacity:0}94%{opacity:1}96%{opacity:0}}
+.flash{animation:flash 8s steps(1) infinite}
+@keyframes flash{0%{opacity:0}90%{opacity:.16}92%{opacity:0}94%{opacity:.1}96%{opacity:0}}
+.pat{animation:pat .9s steps(1) infinite}
+@keyframes pat{50%{transform:translateY(-1px)}}
+.wagA,.wagB,.blink{animation:wag .7s steps(1) infinite}.wagB{animation-delay:-.35s}.blink{animation-duration:1.1s}
+@keyframes wag{50%{opacity:0}}
+.float{animation:float 2.6s ease-in-out infinite}
+@keyframes float{0%{transform:translateY(2px);opacity:0}30%{opacity:1}100%{transform:translateY(-4px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rain,.snow,.drift,.fog,.pat,.float,.wagA,.blink{animation:none}.wagB{display:none}.bolt,.flash{animation:none;opacity:0}.fx{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<header class="cover"><svg id="art" viewBox="0 0 480 96" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" role="img" aria-label="Pixel-art room on a rainy night with Banana the dog on the window seat and a desk with a lamp, a mug and a monitor showing code"></svg></header>
+<div class="room"><div class="wrap">
+<aside class="side sl" aria-hidden="true"><svg id="sideL" viewBox="0 0 100 260" shape-rendering="crispEdges"></svg></aside>
+<main class="paper">
+  <div class="head">
+    <div>
+      <div class="ava" id="ava"></div>
+      <h1>Software Engineering Space</h1>
+      <p class="sub">The basics, step by step: Python, APIs, databases and testing. Short cards. Simple words. Exercises that check themselves.</p>
+    </div>
+    <div class="tools">
+      <button class="btn" id="big" type="button" aria-pressed="false">Bigger letters</button>
+    </div>
+  </div>
+  <p class="status" id="status" role="status">Your progress saves in this browser.</p>
+  <p class="win" id="win" hidden>You finished every card! You know the basics of software engineering. Banana is so proud of you.</p>
+
+  <div class="prog">
+    <section class="jar" aria-labelledby="h-jar">
+      <h2 id="h-jar"><span class="ic" data-ic="star"></span>Banana's treat jar</h2>
+      <div class="bones" id="bones"></div>
+      <p class="jn" id="jn">Each card you finish gives Banana a treat.</p>
+    </section>
+    <section class="next" aria-labelledby="h-next">
+      <h2 id="h-next"><span class="ic" data-ic="flag"></span>Next up</h2>
+      <p class="nt" id="nt">Start · Press Run</p>
+      <button class="btn pri" id="nx" type="button">Open it</button>
+    </section>
+  </div>
+
+  <nav class="scroll" aria-label="Sections">
+    <a href="#start">Start <small data-c="start"></small></a>
+    <a href="#python">Python <small data-c="py"></small></a>
+    <a href="#apis">APIs <small data-c="api"></small></a>
+    <a href="#databases">Databases <small data-c="db"></small></a>
+    <a href="#testing">Testing <small data-c="t"></small></a>
+    <a href="#final">Final check <small data-c="ch"></small></a>
+    <a href="#project">Home project</a>
+    <a href="#help">Help</a>
+    <a href="#words">Words</a>
+  </nav>
+
+  <section class="unit" style="--bx:var(--b5)" aria-labelledby="h-how">
+    <div class="uh"><span class="ic" data-ic="bulb"></span><h2 id="h-how">How to learn here</h2></div>
+    <ul class="say lede" style="--uc:#f39ab9">
+      <li>Do one card at a time. Small steps are fine.</li>
+      <li>Each card has three parts: <b>Look</b>, <b>Think</b> and <b>Do</b>.</li>
+      <li>Look: read the idea. Press <b>Read to me</b> if you like listening better.</li>
+      <li>Press <b>Run</b>. Change something. Press Run again.</li>
+      <li>Think: answer one quick question.</li>
+      <li>Do: write the code. Press <b>Check my answer</b>. Banana tells you if it's right.</li>
+      <li>Stuck? Press <b>Ask for help</b>, or <b>Show me an answer</b>.</li>
+    </ul>
+    <div class="bub"><span class="bf"></span><p>Red text is not bad. It is a clue! Every engineer sees red text every day.</p></div>
+  </section>
+
+  <!-- ===================== START ===================== -->
+  <section class="unit" id="start" style="--bx:var(--b5);--uc:#f39ab9" aria-labelledby="h-start">
+    <div class="uh"><span class="ic" data-ic="flag"></span><h2 id="h-start">Start here</h2><span class="cnt" data-cnt="start"></span></div>
+    <p class="lede">First, let's make sure the code runs. Then you can set up Python on your own computer.</p>
+
+    <details class="ls" id="start-1" name="ls">
+      <summary><span class="no">1</span><span class="lt">Press Run</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>This page can run Python code. You don't need to set anything up.</li>
+          <li>Press the yellow <b>Run</b> button.</li>
+          <li>The first time, Banana has to fetch Python. It takes a little while.</li>
+          <li>What the code shows appears under it. This is called the <b>output</b>.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">print("Woof! I am ready to learn.")</textarea></div>
+        <p class="what"><b>What happens:</b> You see Woof! I am ready to learn. under the code. It worked!</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="start-1q" data-a="0" data-why="The output shows under the code.">
+          <p class="q">Where does the output show up?</p>
+          <div class="opts"><button type="button" class="opt">Under the code</button><button type="button" class="opt">In a new window</button><button type="button" class="opt">Nowhere</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Change the words inside the quotes. Write your own sentence. Then press Check my answer.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">print("Woof! I am ready to learn.")</textarea>
+<script type="text/x-python" class="chk">
+assert _out.strip(), "Nothing was printed. Keep the print( ) part."
+assert "Woof! I am ready to learn." not in _out, "Change the words inside the quotes to your own words."
+</script>
+<script type="text/x-python" class="sol">
+print("Hi! Today I start learning Python.")
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="start-2" name="ls">
+      <summary><span class="no">2</span><span class="lt">Python on your computer<small>Do this one on your computer</small></span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>Later you will want Python on your own computer. Here is how.</li>
+          <li>Work laptop? Ask your IT team before you install things.</li>
+        </ul>
+        <ol class="steps">
+          <li>Go to <a href="https://www.python.org/downloads/">python.org/downloads</a>. Download Python. Install it.</li>
+          <li>On Windows, tick the box <b>Add python.exe to PATH</b> in the installer.</li>
+          <li>Get a code editor. That is a notebook for code. <a href="https://thonny.org">Thonny</a> is made for beginners. <a href="https://code.visualstudio.com">VS Code</a> is what many engineers use.</li>
+          <li>Open the <b>terminal</b>. That is a window where you type commands. On Windows it is called PowerShell. On a Mac it is called Terminal.</li>
+          <li>Type this and press Enter. On a Mac, type <code>python3</code> instead of <code>python</code>.</li>
+        </ol>
+        <div class="cmd"><code>python --version</code></div>
+        <p class="what"><b>What happens:</b> You see the word Python and a number. That means Python is installed!</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="start-2q" data-a="1" data-why="The terminal is a window where you type commands to the computer.">
+          <p class="q">What is a terminal?</p>
+          <div class="opts"><button type="button" class="opt">A kind of snake</button><button type="button" class="opt">A window where you type commands</button><button type="button" class="opt">A shop that sells Python</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Install Python. Run python --version in the terminal. Then tick the button.</p>
+        <div class="bar"><button type="button" class="btn did" data-tick="start-2" aria-pressed="false">I did it on my computer</button></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== PYTHON ===================== -->
+  <section class="unit" id="python" style="--bx:var(--b1);--uc:#9b84d6" aria-labelledby="h-py">
+    <div class="uh"><span class="ic" data-ic="py"></span><h2 id="h-py">Python</h2><span class="cnt" data-cnt="py"></span></div>
+    <p class="lede">Python is a language for talking to computers. You write steps. The computer follows them, one by one.</p>
+    <div class="bub"><span class="bf"></span><p>Python is famous for being easy to read. Most AI engineers use it every day. So it is the perfect place to start!</p></div>
+
+    <details class="ls" id="py-1" name="ls">
+      <summary><span class="no">1</span><span class="lt">Talk to the computer</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>Code is a list of steps for the computer.</li>
+          <li>Python does the steps in order. Top to bottom.</li>
+          <li><code>print( )</code> shows something on the screen.</li>
+          <li>Words go inside quotes <code>" "</code>. Python calls words a <b>string</b>.</li>
+          <li>Numbers don't need quotes. Python can do math with them.</li>
+          <li>A line that starts with <code>#</code> is a note for people. Python skips it.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code"># This is a note. Python skips it.
+print("Hello!")
+print("My name is Banana.")
+print(2 + 3)</textarea></div>
+        <p class="what"><b>What happens:</b> You see Hello!, then My name is Banana., then 5.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="py-1q" data-a="1" data-why="Numbers without quotes are math. Python adds them.">
+          <p class="q">What does <code>print(2 + 3)</code> show?</p>
+          <div class="opts"><button type="button" class="opt">2 + 3</button><button type="button" class="opt">5</button><button type="button" class="opt">23</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Print your name on one line. On the next line, print the answer to 10 + 5. Let Python do the math.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code"># Print your name here
+
+# Print the answer to 10 + 5 here
+</textarea>
+<script type="text/x-python" class="chk">
+_lines = [l.strip() for l in _out.splitlines() if l.strip()]
+assert len(_lines) >= 2, "I need 2 lines. Use print( ) two times."
+assert "15" in _lines, "I can't see 15. Do the math with no quotes, like print(10 + 5)"
+</script>
+<script type="text/x-python" class="sol">
+print("Sam")
+print(10 + 5)
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="py-2" name="ls">
+      <summary><span class="no">2</span><span class="lt">Boxes with names</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>A <b>variable</b> is a box with a name on it.</li>
+          <li><code>=</code> puts something in the box.</li>
+          <li>Here, = does not mean "equals". It means "put in".</li>
+          <li>Later, use the name to get the thing back.</li>
+          <li>Put <code>f</code> before the quotes. Then you can put boxes inside <code>{ }</code>.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">dog = "Banana"
+treats = 3
+
+print(dog)
+print(treats + 2)
+print(f"{dog} has {treats} treats.")</textarea></div>
+        <p class="what"><b>What happens:</b> You see Banana, then 5, then Banana has 3 treats.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="py-2q" data-a="2" data-why="= puts 3 in the box called treats.">
+          <p class="q">After <code>treats = 3</code>, what is in the box called treats?</p>
+          <div class="opts"><button type="button" class="opt">The word treats</button><button type="button" class="opt">Nothing</button><button type="button" class="opt">3</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Make a box called age. Put a number in it. Then print the sentence I am ... years old. Use f and { }.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code"># Make a box called age
+
+
+# Print: I am ... years old.
+</textarea>
+<script type="text/x-python" class="chk">
+assert "age" in globals(), "I can't find a box called age. Make it like this: age = 30"
+assert isinstance(age, int) and not isinstance(age, bool), "Put a number in age. No quotes around it."
+assert f"I am {age} years old" in _out, "Print the sentence I am ... years old. Put f before the quotes and {age} inside."
+</script>
+<script type="text/x-python" class="sol">
+age = 30
+
+print(f"I am {age} years old.")
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="py-3" name="ls">
+      <summary><span class="no">3</span><span class="lt">Lists</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>A <b>list</b> holds many things in a row.</li>
+          <li>Use square brackets <code>[ ]</code>. Put commas between the things.</li>
+          <li>Python counts from 0! The first thing is at spot 0.</li>
+          <li><code>.append( )</code> adds a thing at the end.</li>
+          <li><code>len( )</code> counts how many things there are.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">toys = ["ball", "bone", "rope"]
+
+print(toys[0])
+toys.append("sock")
+print(toys)
+print(len(toys))</textarea></div>
+        <p class="what"><b>What happens:</b> You see ball. Then the whole list with sock at the end. Then 4.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="py-3q" data-a="1" data-why="Spot 0 is ball. Spot 1 is bone. Python counts from 0.">
+          <p class="q"><code>toys = ["ball", "bone", "rope"]</code>. What is <code>toys[1]</code>?</p>
+          <div class="opts"><button type="button" class="opt">ball</button><button type="button" class="opt">bone</button><button type="button" class="opt">rope</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Make a list called snacks with 3 snacks. Add one more snack with append. Then print how many snacks there are.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">snacks = []
+</textarea>
+<script type="text/x-python" class="chk">
+assert isinstance(globals().get("snacks"), list), "I need a list called snacks."
+assert ".append(" in _code, "Use snacks.append( ) to add one more snack."
+assert len(snacks) >= 4, f"snacks has {len(snacks)} things. Start with 3, then append 1 more."
+assert str(len(snacks)) in _out.split(), "Print how many snacks there are. Use len(snacks)."
+</script>
+<script type="text/x-python" class="sol">
+snacks = ["apple", "cookie", "carrot"]
+snacks.append("cheese")
+print(len(snacks))
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="py-4" name="ls">
+      <summary><span class="no">4</span><span class="lt">Choices</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li><code>if</code> lets Python choose.</li>
+          <li>If something is true, do this. <code>else</code>, do that.</li>
+          <li>The if line and the else line end with a colon <code>:</code></li>
+          <li>The lines inside start with 4 spaces. Python needs those spaces!</li>
+          <li><code>&gt;</code> means bigger than. <code>&lt;</code> means smaller than.</li>
+          <li><code>==</code> asks: is it the same?</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">treats = 2
+
+if treats > 0:
+    print("Banana is happy!")
+else:
+    print("Banana is sad. No treats.")</textarea></div>
+        <p class="what"><b>What happens:</b> You see Banana is happy! because 2 is bigger than 0. Change 2 to 0 and run it again.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="py-4q" data-a="1" data-why="One = puts something in a box. Two == asks a question.">
+          <p class="q">Which sign asks "is it the same?"</p>
+          <div class="opts"><button type="button" class="opt">=</button><button type="button" class="opt">==</button><button type="button" class="opt">&gt;</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">If weather is "rain", print Take an umbrella. Else, print Have fun outside.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">weather = "rain"
+
+# Write your if and else here
+</textarea>
+<script type="text/x-python" class="chk">
+import io as _io, contextlib as _cl
+assert "if " in _code and "else" in _code, "Use if and else."
+assert "umbrella" in _out.lower(), 'When weather is "rain", print: Take an umbrella'
+_c2 = _code.replace('"rain"', '"sun"', 1) if '"rain"' in _code else _code.replace("'rain'", "'sun'", 1)
+_b = _io.StringIO()
+with _cl.redirect_stdout(_b):
+    exec(_c2, {})
+assert "umbrella" not in _b.getvalue().lower(), "When it is not rain, don't print umbrella. Put that print inside the if."
+assert "fun" in _b.getvalue().lower(), "When the weather is something else, print: Have fun outside"
+</script>
+<script type="text/x-python" class="sol">
+weather = "rain"
+
+if weather == "rain":
+    print("Take an umbrella")
+else:
+    print("Have fun outside")
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="py-5" name="ls">
+      <summary><span class="no">5</span><span class="lt">Repeat</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>A <b>loop</b> does the same job many times.</li>
+          <li>You write the job once. Python repeats it.</li>
+          <li><code>for toy in toys:</code> means: take each toy, one by one.</li>
+          <li>The job inside the loop starts with 4 spaces.</li>
+          <li><code>range(3)</code> gives 0, 1, 2. Three numbers. It starts at 0.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">toys = ["ball", "bone", "rope"]
+
+for toy in toys:
+    print("Banana plays with the", toy)
+
+for number in range(3):
+    print("Woof", number)</textarea></div>
+        <p class="what"><b>What happens:</b> One line for each toy. Then Woof 0, Woof 1, Woof 2.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="py-5q" data-a="2" data-why="range(5) gives 0, 1, 2, 3, 4. That is 5 numbers.">
+          <p class="q">How many times does <code>for n in range(5):</code> repeat?</p>
+          <div class="opts"><button type="button" class="opt">4</button><button type="button" class="opt">6</button><button type="button" class="opt">5</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Use a for loop to say hi to each name: Hi Ana! Hi Ben! Hi Cai!</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">names = ["Ana", "Ben", "Cai"]
+
+# Use a for loop here
+</textarea>
+<script type="text/x-python" class="chk">
+assert "for " in _code, "Use a for loop. Start with: for name in names:"
+for _n in ["Ana", "Ben", "Cai"]:
+    assert f"Hi {_n}" in _out, f"I can't see Hi {_n}. Print Hi and the name inside the loop."
+</script>
+<script type="text/x-python" class="sol">
+names = ["Ana", "Ben", "Cai"]
+
+for name in names:
+    print(f"Hi {name}!")
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="py-6" name="ls">
+      <summary><span class="no">6</span><span class="lt">Recipes</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>A <b>function</b> is a recipe with a name.</li>
+          <li><code>def</code> means: here is a new recipe.</li>
+          <li>The ingredients go inside <code>( )</code>. They are called <b>inputs</b>.</li>
+          <li><code>return</code> gives back the result.</li>
+          <li>Write the recipe once. Use it many times!</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">def give_treats(name, count):
+    return f"{name} gets {count} treats!"
+
+print(give_treats("Banana", 3))
+print(give_treats("Max", 1))</textarea></div>
+        <p class="what"><b>What happens:</b> Banana gets 3 treats! Then Max gets 1 treats! Same recipe, different inputs.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="py-6q" data-a="0" data-why="return gives the result back, so you can use it.">
+          <p class="q">What does <code>return</code> do?</p>
+          <div class="opts"><button type="button" class="opt">Gives back the result</button><button type="button" class="opt">Prints in red</button><button type="button" class="opt">Starts the recipe again</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Finish the function called double. It gets a number. It gives back the number times 2. Hint: * means times.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">def double(number):
+    return 0  # change this line
+
+print(double(4))
+</textarea>
+<script type="text/x-python" class="chk">
+assert callable(globals().get("double")), "I need a function called double. Start with: def double(number):"
+assert double(4) == 8, f"double(4) gave back {double(4)!r}. It should give back 8."
+assert double(0) == 0 and double(-3) == -6 and double(10) == 20, "It works for 4, but not for every number. Use the input called number."
+</script>
+<script type="text/x-python" class="sol">
+def double(number):
+    return number * 2
+
+print(double(4))
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="py-7" name="ls">
+      <summary><span class="no">7</span><span class="lt">Labels</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>A <b>dictionary</b> keeps things with labels. Like a name tag on each thing.</li>
+          <li>The label is called a <b>key</b>. The thing is called a <b>value</b>.</li>
+          <li>Use curly brackets <code>{ }</code>. Put a colon <code>:</code> between key and value.</li>
+          <li>Get a value with its key: <code>dog["name"]</code>.</li>
+          <li>APIs send data in this shape. So this one is super useful!</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">dog = {"name": "Banana", "age": 4, "color": "gold"}
+
+print(dog["name"])
+dog["age"] = 5
+dog["toy"] = "ball"
+print(dog)</textarea></div>
+        <p class="what"><b>What happens:</b> You see Banana. Then the whole dictionary, with age 5 and a new toy label.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="py-7q" data-a="2" data-why="You use the key inside square brackets.">
+          <p class="q"><code>dog = {"name": "Banana"}</code>. How do you get Banana?</p>
+          <div class="opts"><button type="button" class="opt">dog[0]</button><button type="button" class="opt">dog.Banana</button><button type="button" class="opt">dog["name"]</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Make a dictionary called me with two keys: "name" and "city". Then print your city using its key.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">me = {}
+</textarea>
+<script type="text/x-python" class="chk">
+assert isinstance(globals().get("me"), dict), "I need a dictionary called me."
+assert "name" in me and "city" in me, 'me needs two keys: "name" and "city".'
+assert str(me["city"]).strip(), "Put a city name as the value for city."
+assert str(me["city"]) in _out, 'Print the city using its key, like print(me["city"])'
+</script>
+<script type="text/x-python" class="sol">
+me = {"name": "Sam", "city": "Lisbon"}
+
+print(me["city"])
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="py-8" name="ls">
+      <summary><span class="no">8</span><span class="lt">Fix the bugs</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>A mistake in code is called a <b>bug</b>.</li>
+          <li>When Python finds one, it shows red text. That is an <b>error</b>.</li>
+          <li>Read the <b>last line</b> first. It says what went wrong.</li>
+          <li>The line number tells you where to look.</li>
+          <li><b>NameError</b> means Python doesn't know that name. Often it's just a spelling mistake.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">dog = "Banana"
+print(dgo)</textarea></div>
+        <p class="what"><b>What happens:</b> Red text. The last line says NameError: name 'dgo' is not defined. Fix the spelling and run it again.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="py-8q" data-a="0" data-why="The last line of the error says what went wrong.">
+          <p class="q">What should you read first in an error?</p>
+          <div class="opts"><button type="button" class="opt">The last line</button><button type="button" class="opt">The first word</button><button type="button" class="opt">Nothing. Just start again.</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">This code has 3 bugs. Press Run. Read the error. Fix one bug. Run again. Do it until all 3 are fixed.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">treats = 3
+print("Banana has", Treats)
+if treats > 2
+    print("Wow, lots of treats!)
+</textarea>
+<script type="text/x-python" class="chk">
+assert "Banana has 3" in _out, "I want to see: Banana has 3"
+assert "Wow, lots of treats!" in _out, "I want to see: Wow, lots of treats!"
+</script>
+<script type="text/x-python" class="sol">
+treats = 3
+print("Banana has", treats)
+if treats > 2:
+    print("Wow, lots of treats!")
+</script></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== APIS ===================== -->
+  <section class="unit" id="apis" style="--bx:var(--b2);--uc:#e8487a" aria-labelledby="h-api">
+    <div class="uh"><span class="ic" data-ic="api"></span><h2 id="h-api">APIs</h2><span class="cnt" data-cnt="api"></span></div>
+    <p class="lede">An API is how two programs talk. It works like a waiter in a restaurant. You ask the waiter. The waiter brings your food.</p>
+    <div class="bub"><span class="bf"></span><p>AI apps talk to AI models through APIs. So this part is super important for you!</p></div>
+
+    <details class="ls" id="api-1" name="ls">
+      <summary><span class="no">1</span><span class="lt">Ask and answer</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>You don't go into the kitchen. You ask the waiter.</li>
+          <li>Your ask is called a <b>request</b>. The answer is called a <b>response</b>.</li>
+          <li>You send the request to an address. It is called a <b>URL</b>.</li>
+          <li><b>GET</b> means: please give me something. <b>POST</b> means: please add or do something.</li>
+          <li>The answer comes with a number. 200 means OK. 201 means made it. 404 means not found.</li>
+        </ul>
+        <div class="play" id="play">
+          <p class="lbl">A pretend pet shop API. It lives inside this page. Press a button to send a request.</p>
+          <div class="flow" aria-hidden="true">
+            <div class="fx"><b>You</b><span>your program</span></div><span class="fa">→</span>
+            <div class="fx"><b>API</b><span>the waiter</span></div><span class="fa">→</span>
+            <div class="fx"><b>Server</b><span>the kitchen</span></div>
+          </div>
+          <div class="pb">
+            <button type="button" class="req" data-r="0"><code>GET /dogs</code><span>Show all dogs</span></button>
+            <button type="button" class="req" data-r="1"><code>GET /dogs/1</code><span>Show dog 1</span></button>
+            <button type="button" class="req" data-r="2"><code>GET /dogs/7</code><span>Show dog 7</span></button>
+            <button type="button" class="req" data-r="3"><code>POST /dogs/1/treats</code><span>Give dog 1 a treat</span></button>
+          </div>
+          <p class="pl">Request</p>
+          <code id="p-req">Press a button above.</code>
+          <p class="pl">Response <span class="chip" id="p-code" hidden></span></p>
+          <pre class="out" id="p-body" aria-live="polite">Nothing yet.</pre>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="api-1q" data-a="1" data-why="404 means not found. There is no dog number 7.">
+          <p class="q">You ask for dog number 7. There is no dog 7. What number comes back?</p>
+          <div class="opts"><button type="button" class="opt">200</button><button type="button" class="opt">404</button><button type="button" class="opt">7</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Use the buttons above. Give dog 1 treats until it has 5. Then press Show dog 1 to see it. Then press Check my answer.</p>
+        <div class="bar"><button type="button" class="btn chk" id="p-check">Check my answer</button><button type="button" class="btn" id="p-reset">Start over</button></div>
+        <div class="fb" id="p-fb" hidden></div>
+      </div>
+    </details>
+
+    <details class="ls" id="api-2" name="ls">
+      <summary><span class="no">2</span><span class="lt">JSON</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>APIs often answer in <b>JSON</b>. Say it like the name "Jason".</li>
+          <li>JSON looks like a Python dictionary. Keys and values.</li>
+          <li>But JSON is just text. Python can't use it yet.</li>
+          <li><code>json.loads( )</code> turns the text into a real dictionary.</li>
+          <li><code>import json</code> at the top gets the json tools ready.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">import json
+
+answer = '{"name": "Banana", "age": 4, "toys": ["ball", "bone"]}'
+dog = json.loads(answer)
+
+print(dog["name"])
+print(dog["toys"][1])</textarea></div>
+        <p class="what"><b>What happens:</b> You see Banana. Then bone, because bone is at spot 1 in the toys list.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="api-2q" data-a="0" data-why="json.loads( ) turns JSON text into a dictionary you can use.">
+          <p class="q">What does <code>json.loads( )</code> do?</p>
+          <div class="opts"><button type="button" class="opt">Turns JSON text into a dictionary</button><button type="button" class="opt">Sends a request</button><button type="button" class="opt">Deletes the JSON</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Here is an answer from a weather API. Turn it into a dictionary called weather. Then print the temperature. Its key is "temp".</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">import json
+
+answer = '{"city": "Tallinn", "temp": 4, "sky": "cloudy"}'
+
+# Turn answer into a dictionary called weather
+
+# Print the temperature
+</textarea>
+<script type="text/x-python" class="chk">
+import re as _re
+assert isinstance(globals().get("weather"), dict), "Make a dictionary called weather with json.loads(answer)."
+assert _re.search(r"\b4\b", _out), 'Print the temperature using the key "temp".'
+</script>
+<script type="text/x-python" class="sol">
+import json
+
+answer = '{"city": "Tallinn", "temp": 4, "sky": "cloudy"}'
+
+weather = json.loads(answer)
+
+print(weather["temp"])
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="api-3" name="ls">
+      <summary><span class="no">3</span><span class="lt">Ask a real API<small>Do this one on your computer</small></span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>On your computer, Python can ask real APIs on the internet.</li>
+          <li>First, install a helper called <b>requests</b>. Type this in the terminal.</li>
+        </ul>
+        <div class="cmd"><code>python -m pip install requests</code></div>
+        <ul class="say" style="margin-top:12px">
+          <li>A helper like this is called a <b>library</b>. It is code other people wrote for you.</li>
+          <li>This free API sends a link to a random dog photo. It needs no key.</li>
+          <li><code>requests.get( )</code> sends the request.</li>
+          <li><code>.json( )</code> turns the answer into a dictionary.</li>
+        </ul>
+        <div class="code" data-mode="home"><textarea aria-label="Code to run on your computer">import requests
+
+response = requests.get("https://dog.ceo/api/breeds/image/random")
+print(response.status_code)
+
+data = response.json()
+print(data["message"])</textarea></div>
+        <p class="what"><b>What happens:</b> You see 200. Then a link to a dog photo. Open the link!</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="api-3q" data-a="2" data-why="The status code tells you if the request worked. 200 means OK.">
+          <p class="q">What does <code>response.status_code</code> tell you?</p>
+          <div class="opts"><button type="button" class="opt">The dog's name</button><button type="button" class="opt">How fast your internet is</button><button type="button" class="opt">If the request worked</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Save the code in a file called dogs.py. Run it with python dogs.py. Open the photo link. Then tick the button.</p>
+        <div class="bar"><button type="button" class="btn did" data-tick="api-3" aria-pressed="false">I did it on my computer</button></div>
+      </div>
+    </details>
+
+    <details class="ls" id="api-4" name="ls">
+      <summary><span class="no">4</span><span class="lt">Keys are secrets</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>Many APIs need a <b>key</b>. A key is a secret password for your program.</li>
+          <li>AI APIs need keys too.</li>
+          <li>Never put a key inside your code. Never share it. Never put it on GitHub.</li>
+          <li>Keep it in an <b>environment variable</b>. That is a secret note your computer keeps outside your code.</li>
+          <li><code>os.environ.get("NAME")</code> reads the note. No note? You get <code>None</code>. None means "nothing".</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">import os
+
+key = os.environ.get("DOG_API_KEY")
+
+if key is None:
+    print("No key found.")
+else:
+    print("Key found! I won't print it. Secrets stay secret.")</textarea></div>
+        <p class="what"><b>What happens:</b> This page has no DOG_API_KEY note. So you see No key found.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="api-4q" data-a="1" data-why="Keys live in environment variables, outside your code.">
+          <p class="q">Where should your API key live?</p>
+          <div class="opts"><button type="button" class="opt">Inside your code</button><button type="button" class="opt">In an environment variable</button><button type="button" class="opt">In your GitHub README</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Every computer has a note called HOME. It is not a secret. Read it with os.environ.get. Put it in a box called home. Print it.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">import os
+
+# Read the HOME note into a box called home
+</textarea>
+<script type="text/x-python" class="chk">
+import os as _os
+assert "home" in globals(), "Make a box called home."
+assert '"HOME"' in _code or "'HOME'" in _code, 'Read the note with os.environ.get("HOME")'
+assert home == _os.environ.get("HOME"), 'home should come from os.environ.get("HOME")'
+assert str(home) in _out, "Now print home."
+</script>
+<script type="text/x-python" class="sol">
+import os
+
+home = os.environ.get("HOME")
+print(home)
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="api-5" name="ls">
+      <summary><span class="no">5</span><span class="lt">Build your own API<small>Do this one on your computer</small></span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>Now YOU are the waiter!</li>
+          <li><b>FastAPI</b> is a library for building APIs with Python. Install it first.</li>
+        </ul>
+        <div class="cmd"><code>python -m pip install "fastapi[standard]"</code></div>
+        <ul class="say" style="margin-top:12px">
+          <li><code>@app.get("/dogs/{dog_id}")</code> is a sign on the door. It says: when someone asks for /dogs/1, run this function.</li>
+          <li><code>raise HTTPException(...)</code> sends back an error, like 404.</li>
+          <li>FastAPI also makes a test page for you, at /docs.</li>
+        </ul>
+        <div class="code" data-mode="home"><textarea aria-label="Code to run on your computer">from fastapi import FastAPI, HTTPException
+
+app = FastAPI()
+
+dogs = {1: {"name": "Banana", "treats": 3}}
+
+@app.get("/dogs/{dog_id}")
+def get_dog(dog_id: int):
+    if dog_id not in dogs:
+        raise HTTPException(status_code=404, detail="No dog with that number")
+    return dogs[dog_id]</textarea></div>
+        <p class="what"><b>How to run it:</b> Save it as main.py. In the terminal, type the command below. Then open http://127.0.0.1:8000/dogs/1 in your browser. Try /dogs/7 too. Then try /docs.</p>
+        <div class="cmd"><code>fastapi dev main.py</code></div>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="api-5q" data-a="0" data-why="It connects the address /dogs/1 to your function.">
+          <p class="q">What does <code>@app.get("/dogs/{dog_id}")</code> mean?</p>
+          <div class="opts"><button type="button" class="opt">When someone asks for /dogs/1, run this function</button><button type="button" class="opt">Buy a new dog</button><button type="button" class="opt">Delete all the dogs</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Run your API. Open /dogs/1, /dogs/7 and /docs. Then tick the button.</p>
+        <div class="bar"><button type="button" class="btn did" data-tick="api-5" aria-pressed="false">I did it on my computer</button></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== DATABASES ===================== -->
+  <section class="unit" id="databases" style="--bx:var(--b4);--uc:#5fc2d9" aria-labelledby="h-db">
+    <div class="uh"><span class="ic" data-ic="db"></span><h2 id="h-db">Databases</h2><span class="cnt" data-cnt="db"></span></div>
+    <p class="lede">A database is a very tidy toy box. Everything has its place, so you can find things fast. The data lives in tables, like a chart.</p>
+    <div class="tw"><table class="dogs"><caption class="sr">A table called dogs</caption><thead><tr><th>name</th><th>age</th><th>treats</th></tr></thead><tbody><tr><td>Banana</td><td>4</td><td>3</td></tr><tr><td>Max</td><td>2</td><td>0</td></tr><tr><td>Luna</td><td>6</td><td>5</td></tr></tbody></table></div>
+    <p class="tnote">This table is called dogs. Each <b>row</b> is one dog. Each <b>column</b> is one kind of fact, like age.</p>
+    <div class="bub"><span class="bf"></span><p>You talk to a database with a language called <b>SQL</b>. Say "sequel" or "S-Q-L". Python has a small database built in, called sqlite3.</p></div>
+
+    <details class="ls" id="db-1" name="ls">
+      <summary><span class="no">1</span><span class="lt">Make a table</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li><code>sqlite3.connect( )</code> opens a database.</li>
+          <li><code>":memory:"</code> means the database only lives while the code runs. On your computer, use a file name like "dogs.db" and it stays.</li>
+          <li><code>CREATE TABLE</code> makes a new table. You list the columns and their kind. TEXT is words. INTEGER is whole numbers.</li>
+          <li><code>INSERT INTO</code> puts in a row.</li>
+          <li><code>SELECT *</code> means: show me everything.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE dogs (name TEXT, age INTEGER)")
+db.execute("INSERT INTO dogs VALUES ('Banana', 4)")
+db.execute("INSERT INTO dogs VALUES ('Max', 2)")
+
+for row in db.execute("SELECT * FROM dogs"):
+    print(row)</textarea></div>
+        <p class="what"><b>What happens:</b> Each row comes back in round brackets, like ('Banana', 4). That is called a <b>tuple</b>. It is like a list you can't change.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="db-1q" data-a="0" data-why="A row is one thing. In the dogs table, one row is one dog.">
+          <p class="q">In a table of dogs, what is one row?</p>
+          <div class="opts"><button type="button" class="opt">One dog</button><button type="button" class="opt">One kind of fact, like age</button><button type="button" class="opt">The whole table</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Make a table called snacks with 2 columns: name TEXT and price INTEGER. Add 3 snacks. Then print all the rows.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">import sqlite3
+
+db = sqlite3.connect(":memory:")
+
+# Make the snacks table
+
+# Add 3 snacks
+
+# Print all the rows
+</textarea>
+<script type="text/x-python" class="chk">
+assert "db" in globals(), "Keep the line: db = sqlite3.connect(...)"
+try:
+    _rows = db.execute("SELECT name, price FROM snacks").fetchall()
+except Exception:
+    raise AssertionError("I can't find a table called snacks with the columns name and price.") from None
+assert len(_rows) >= 3, f"Your table has {len(_rows)} rows. Add 3 snacks with INSERT INTO."
+assert all(str(_r[0]) in _out for _r in _rows), "Print all the rows. Use a for loop with SELECT * FROM snacks."
+</script>
+<script type="text/x-python" class="sol">
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+
+db.execute("CREATE TABLE snacks (name TEXT, price INTEGER)")
+
+db.execute("INSERT INTO snacks VALUES ('apple', 1)")
+db.execute("INSERT INTO snacks VALUES ('cookie', 2)")
+db.execute("INSERT INTO snacks VALUES ('cheese', 3)")
+
+for row in db.execute("SELECT * FROM snacks"):
+    print(row)
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="db-2" name="ls">
+      <summary><span class="no">2</span><span class="lt">Ask questions</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li><code>SELECT</code> asks the database a question.</li>
+          <li><code>WHERE</code> is a filter. You only get the rows that match.</li>
+          <li><code>ORDER BY</code> sorts the rows, from small to big.</li>
+          <li>Here each row has 2 things. So we give them 2 names: <code>for name, age in ...</code></li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE dogs (name TEXT, age INTEGER, treats INTEGER)")
+db.executemany("INSERT INTO dogs VALUES (?, ?, ?)", [
+    ("Banana", 4, 3),
+    ("Max", 2, 0),
+    ("Luna", 6, 5),
+])
+
+for name, treats in db.execute("SELECT name, treats FROM dogs WHERE treats > 0"):
+    print(name, "has", treats, "treats")
+
+for name, age in db.execute("SELECT name, age FROM dogs ORDER BY age"):
+    print(name, age)</textarea></div>
+        <p class="what"><b>What happens:</b> Only Banana and Luna have treats. Then all dogs, youngest first.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="db-2q" data-a="2" data-why="WHERE is a filter. Only rows that match come back.">
+          <p class="q">What does <code>WHERE</code> do?</p>
+          <div class="opts"><button type="button" class="opt">Sorts the rows</button><button type="button" class="opt">Makes a new table</button><button type="button" class="opt">Filters: only rows that match</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Find the dogs older than 3. Change the SELECT line so old_dogs only has those dogs.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE dogs (name TEXT, age INTEGER, treats INTEGER)")
+db.executemany("INSERT INTO dogs VALUES (?, ?, ?)", [
+    ("Banana", 4, 3),
+    ("Max", 2, 0),
+    ("Luna", 6, 5),
+])
+
+# Find the dogs older than 3
+old_dogs = db.execute("SELECT name FROM dogs").fetchall()
+print(old_dogs)
+</textarea>
+<script type="text/x-python" class="chk">
+assert "old_dogs" in globals(), "Keep the box called old_dogs."
+_names = sorted(_r[0] if isinstance(_r, (tuple, list)) else _r for _r in old_dogs)
+assert _names == ["Banana", "Luna"], f"old_dogs has {_names}. It should have Banana and Luna. Add a WHERE filter for age."
+</script>
+<script type="text/x-python" class="sol">
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE dogs (name TEXT, age INTEGER, treats INTEGER)")
+db.executemany("INSERT INTO dogs VALUES (?, ?, ?)", [
+    ("Banana", 4, 3),
+    ("Max", 2, 0),
+    ("Luna", 6, 5),
+])
+
+old_dogs = db.execute("SELECT name FROM dogs WHERE age > 3").fetchall()
+print(old_dogs)
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="db-3" name="ls">
+      <summary><span class="no">3</span><span class="lt">Change things safely</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li><code>UPDATE</code> changes rows. <code>DELETE</code> removes rows.</li>
+          <li>Careful! Without WHERE, it changes or deletes EVERY row.</li>
+          <li>Use <code>?</code> for values. The ? is a safe spot. sqlite3 fills it in for you.</li>
+          <li>Never glue text into SQL with + or f. Bad people could break in. This is called <b>SQL injection</b>.</li>
+          <li><code>(name,)</code> has a comma. That makes a tuple with one thing. sqlite3 needs it.</li>
+          <li><code>commit( )</code> saves your changes for real. You need it when the database is a file.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE dogs (name TEXT, age INTEGER, treats INTEGER)")
+db.executemany("INSERT INTO dogs VALUES (?, ?, ?)", [
+    ("Banana", 4, 3),
+    ("Max", 2, 0),
+    ("Luna", 6, 5),
+])
+
+name = "Max"
+db.execute("UPDATE dogs SET treats = treats + 1 WHERE name = ?", (name,))
+db.execute("DELETE FROM dogs WHERE name = ?", ("Luna",))
+db.commit()
+
+for row in db.execute("SELECT * FROM dogs"):
+    print(row)</textarea></div>
+        <p class="what"><b>What happens:</b> Max now has 1 treat. Luna is gone from the table.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="db-3q" data-a="1" data-why="The ? keeps bad text out of your SQL. It keeps the database safe.">
+          <p class="q">Why do we use <code>?</code> in SQL?</p>
+          <div class="opts"><button type="button" class="opt">It asks the user a question</button><button type="button" class="opt">It keeps the database safe</button><button type="button" class="opt">It makes the code shorter</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Banana ate 2 treats. Use UPDATE to take 2 away from Banana's treats. Use ? for the name.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE dogs (name TEXT, age INTEGER, treats INTEGER)")
+db.executemany("INSERT INTO dogs VALUES (?, ?, ?)", [
+    ("Banana", 4, 3),
+    ("Max", 2, 0),
+    ("Luna", 6, 5),
+])
+
+# Take 2 treats away from Banana. Use ? for the name.
+
+
+for row in db.execute("SELECT * FROM dogs"):
+    print(row)
+</textarea>
+<script type="text/x-python" class="chk">
+_t = db.execute("SELECT treats FROM dogs WHERE name = 'Banana'").fetchone()
+assert _t is not None, "Banana is missing from the table. Did something delete Banana?"
+assert _t[0] == 1, f"Banana has {_t[0]} treats. It should have 1. Try SET treats = treats - 2"
+assert db.execute("SELECT name, treats FROM dogs ORDER BY name").fetchall() == [("Banana", 1), ("Luna", 5), ("Max", 0)], "Only change Banana. Add WHERE name = ?"
+assert any("UPDATE" in _l.upper() and "?" in _l for _l in _code.splitlines()), "Use ? for the name in your UPDATE line."
+</script>
+<script type="text/x-python" class="sol">
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE dogs (name TEXT, age INTEGER, treats INTEGER)")
+db.executemany("INSERT INTO dogs VALUES (?, ?, ?)", [
+    ("Banana", 4, 3),
+    ("Max", 2, 0),
+    ("Luna", 6, 5),
+])
+
+db.execute("UPDATE dogs SET treats = treats - 2 WHERE name = ?", ("Banana",))
+
+for row in db.execute("SELECT * FROM dogs"):
+    print(row)
+</script></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== TESTING ===================== -->
+  <section class="unit" id="testing" style="--bx:var(--b3);--uc:#ffcf4a" aria-labelledby="h-t">
+    <div class="uh"><span class="ic" data-ic="test"></span><h2 id="h-t">Testing</h2><span class="cnt" data-cnt="t"></span></div>
+    <p class="lede">A test is code that checks your code. It is like checking your homework before you hand it in.</p>
+    <div class="bub"><span class="bf"></span><p>Tests catch bugs before other people find them. Good engineers write tests all the time.</p></div>
+
+    <details class="ls" id="t-1" name="ls">
+      <summary><span class="no">1</span><span class="lt">Sneaky bugs</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>Some bugs make red text. Those are easy to see.</li>
+          <li>Sneaky bugs make no red text. The code runs, but the answer is wrong.</li>
+          <li>Everybody makes bugs. Even experts. Every day.</li>
+          <li>Fun fact: in 1947, people found a real moth stuck inside a computer. They taped it into their notebook.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">def add_treats(treats, more):
+    return treats - more
+
+print(add_treats(3, 2))</textarea></div>
+        <p class="what"><b>What happens:</b> It shows 1. But 3 + 2 is 5! No red text. The code runs, but it is wrong.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="t-1q" data-a="0" data-why="Code can run with no red text and still give the wrong answer. That is why we test.">
+          <p class="q">The code runs with no red text. Can it still have a bug?</p>
+          <div class="opts"><button type="button" class="opt">Yes</button><button type="button" class="opt">No</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Fix the bug in add_treats. It should add, not take away.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">def add_treats(treats, more):
+    return treats - more
+
+print(add_treats(3, 2))
+</textarea>
+<script type="text/x-python" class="chk">
+assert add_treats(3, 2) == 5, f"add_treats(3, 2) gives {add_treats(3, 2)}. It should give 5."
+assert add_treats(0, 0) == 0 and add_treats(10, 1) == 11, "It works for 3 and 2, but not for other numbers."
+</script>
+<script type="text/x-python" class="sol">
+def add_treats(treats, more):
+    return treats + more
+
+print(add_treats(3, 2))
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="t-2" name="ls">
+      <summary><span class="no">2</span><span class="lt">assert: a tiny check</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li><code>assert</code> means: I am sure this is true.</li>
+          <li>True? Nothing happens. Quiet means good!</li>
+          <li>False? Python stops and shows <b>AssertionError</b>.</li>
+          <li>Use <code>==</code> to check if two things are the same.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">def add_treats(treats, more):
+    return treats + more
+
+assert add_treats(3, 2) == 5
+assert add_treats(0, 0) == 0
+print("All checks passed!")</textarea></div>
+        <p class="what"><b>What happens:</b> Both checks are true. So you only see All checks passed! Try changing 5 to 6. Run it. See the AssertionError.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="t-2q" data-a="2" data-why="When an assert is true, nothing happens. Quiet means good.">
+          <p class="q">An assert is true. What happens?</p>
+          <div class="opts"><button type="button" class="opt">Python shows red text</button><button type="button" class="opt">The computer turns off</button><button type="button" class="opt">Nothing. Quiet means good.</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Here is a function called is_adult. Write 3 asserts to test it: age 20, age 10 and age 18. Is each one an adult? True or False?</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">def is_adult(age):
+    return age >= 18
+
+# Write 3 asserts here. Start each one with: assert is_adult(
+
+print("All tests passed!")
+</textarea>
+<script type="text/x-python" class="chk">
+_c = _code.replace(" ", "")
+assert _code.count("assert is_adult(") >= 3, "Write 3 asserts. Start each one with: assert is_adult("
+for _a in ("20", "10", "18"):
+    assert f"assertis_adult({_a})" in _c, f"Test age {_a} too."
+assert "All tests passed!" in _out, 'Keep the last line: print("All tests passed!")'
+</script>
+<script type="text/x-python" class="sol">
+def is_adult(age):
+    return age >= 18
+
+assert is_adult(20) == True
+assert is_adult(10) == False
+assert is_adult(18) == True
+
+print("All tests passed!")
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="t-3" name="ls">
+      <summary><span class="no">3</span><span class="lt">Tricky cases</span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>Good testers ask: what could go wrong?</li>
+          <li>Try the strange cases. Zero. A minus number. An empty list <code>[ ]</code>.</li>
+          <li>These are called <b>edge cases</b>. They live at the edge.</li>
+        </ul>
+        <div class="code" data-mode="run"><textarea aria-label="Example code">def average(numbers):
+    if len(numbers) == 0:
+        return 0
+    return sum(numbers) / len(numbers)
+
+assert average([2, 4]) == 3
+assert average([5]) == 5
+assert average([]) == 0
+print("All tests passed!")</textarea></div>
+        <p class="what"><b>What happens:</b> All tests pass. Now delete the two if lines and run it. The empty list breaks it! You see ZeroDivisionError.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="t-3q" data-a="1" data-why="An empty list is a strange case. It often breaks code.">
+          <p class="q">Which one is an edge case for a list?</p>
+          <div class="opts"><button type="button" class="opt">A list with 3 numbers</button><button type="button" class="opt">An empty list [ ]</button><button type="button" class="opt">A list of names</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">biggest finds the biggest number. It breaks on an empty list. Fix it so an empty list gives back None. The tests tell you when it works.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">def biggest(numbers):
+    return max(numbers)
+
+assert biggest([1, 5, 3]) == 5
+assert biggest([-2, -7]) == -2
+assert biggest([]) is None
+print("All tests passed!")
+</textarea>
+<script type="text/x-python" class="chk">
+assert _code.count("assert ") >= 3, "Keep all 3 tests. Don't delete them!"
+assert biggest([]) is None, "biggest([]) should give back None."
+assert biggest([1, 5, 3]) == 5 and biggest([-2, -7]) == -2, "biggest must still find the biggest number."
+</script>
+<script type="text/x-python" class="sol">
+def biggest(numbers):
+    if len(numbers) == 0:
+        return None
+    return max(numbers)
+
+assert biggest([1, 5, 3]) == 5
+assert biggest([-2, -7]) == -2
+assert biggest([]) is None
+print("All tests passed!")
+</script></div>
+      </div>
+    </details>
+
+    <details class="ls" id="t-4" name="ls">
+      <summary><span class="no">4</span><span class="lt">pytest<small>Do this one on your computer</small></span><span class="tk"></span></summary>
+      <div class="lb">
+        <h3 class="lh"><span class="ic" data-ic="look"></span>Look</h3>
+        <ul class="say">
+          <li>Engineers use a tool called <b>pytest</b>. It runs many tests at once.</li>
+          <li>Put your tests in a file. The file name starts with <code>test_</code>.</li>
+          <li>Each test is a function. Its name starts with <code>test_</code> too.</li>
+          <li>pytest finds them all by itself.</li>
+          <li>A dot means passed. An F means failed.</li>
+        </ul>
+        <div class="cmd"><code>python -m pip install pytest</code></div>
+        <div class="code" data-mode="home"><textarea aria-label="Code to run on your computer"># Save this file as test_treats.py
+
+def add_treats(treats, more):
+    return treats + more
+
+def test_add():
+    assert add_treats(3, 2) == 5
+
+def test_zero():
+    assert add_treats(0, 0) == 0</textarea></div>
+        <div class="cmd"><code>python -m pytest</code></div>
+        <p class="what"><b>What happens:</b> You see 2 passed. Now change 5 to 6 in test_add. Run it again. You see an F and red text.</p>
+        <h3 class="lh"><span class="ic" data-ic="think"></span>Think</h3>
+        <div class="quiz" data-q="t-4q" data-a="2" data-why="pytest looks for files and functions that start with test_.">
+          <p class="q">What must a pytest file name start with?</p>
+          <div class="opts"><button type="button" class="opt">py_</button><button type="button" class="opt">check_</button><button type="button" class="opt">test_</button></div>
+          <p class="qf" aria-live="polite"></p>
+        </div>
+        <h3 class="lh"><span class="ic" data-ic="do"></span>Do</h3>
+        <p class="task">Make test_treats.py. Run pytest. Make one test fail on purpose. Then fix it. Then tick the button.</p>
+        <div class="bar"><button type="button" class="btn did" data-tick="t-4" aria-pressed="false">I did it on my computer</button></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== FINAL CHECK ===================== -->
+  <section class="unit" id="final" style="--bx:var(--b2);--uc:#ff7eaa" aria-labelledby="h-final">
+    <div class="uh"><span class="ic" data-ic="star"></span><h2 id="h-final">Final check</h2><span class="cnt" data-cnt="ch"></span></div>
+    <p class="lede">Done with the cards? Show what you know. First 10 quick questions. Then 3 big challenges.</p>
+    <h3 class="lh"><span class="ic" data-ic="think"></span>10 quick questions</h3>
+    <p class="score" id="score">0 of 10 answered</p>
+    <p id="score-note" class="tnote">Only your first try counts for the score. You can try again any time.</p>
+    <div class="fq">
+      <div class="quiz" data-q="fq-1" data-a="1" data-why="print( ) shows something on the screen."><p class="q">1. What does <code>print( )</code> do?</p><div class="opts"><button type="button" class="opt">Saves a file</button><button type="button" class="opt">Shows something on the screen</button><button type="button" class="opt">Prints on paper</button></div><p class="qf" aria-live="polite"></p></div>
+      <div class="quiz" data-q="fq-2" data-a="2" data-why="One = puts something in a box."><p class="q">2. <code>age = 5</code>. What does = do here?</p><div class="opts"><button type="button" class="opt">Checks if age is 5</button><button type="button" class="opt">Adds 5 to age</button><button type="button" class="opt">Puts 5 in the box called age</button></div><p class="qf" aria-live="polite"></p></div>
+      <div class="quiz" data-q="fq-3" data-a="0" data-why="Python counts from 0. Spot 0 is the first thing."><p class="q">3. <code>toys = ["ball", "bone", "rope"]</code>. What is <code>toys[0]</code>?</p><div class="opts"><button type="button" class="opt">ball</button><button type="button" class="opt">bone</button><button type="button" class="opt">An error</button></div><p class="qf" aria-live="polite"></p></div>
+      <div class="quiz" data-q="fq-4" data-a="1" data-why="def starts a new function."><p class="q">4. Which line starts a function?</p><div class="opts"><button type="button" class="opt">function greet():</button><button type="button" class="opt">def greet():</button><button type="button" class="opt">greet = def</button></div><p class="qf" aria-live="polite"></p></div>
+      <div class="quiz" data-q="fq-5" data-a="0" data-why="A for loop repeats a job for each thing."><p class="q">5. What does a <code>for</code> loop do?</p><div class="opts"><button type="button" class="opt">Repeats a job for each thing</button><button type="button" class="opt">Makes a choice</button><button type="button" class="opt">Stops the program</button></div><p class="qf" aria-live="polite"></p></div>
+      <div class="quiz" data-q="fq-6" data-a="2" data-why="404 means not found."><p class="q">6. An API answers with 404. What does it mean?</p><div class="opts"><button type="button" class="opt">All good</button><button type="button" class="opt">Too slow</button><button type="button" class="opt">Not found</button></div><p class="qf" aria-live="polite"></p></div>
+      <div class="quiz" data-q="fq-7" data-a="1" data-why="JSON is text with keys and values. APIs send it a lot."><p class="q">7. What is JSON?</p><div class="opts"><button type="button" class="opt">A kind of Python error</button><button type="button" class="opt">Text with keys and values that APIs send</button><button type="button" class="opt">A database</button></div><p class="qf" aria-live="polite"></p></div>
+      <div class="quiz" data-q="fq-8" data-a="0" data-why="WHERE filters the rows."><p class="q">8. In SQL, what does <code>WHERE</code> do?</p><div class="opts"><button type="button" class="opt">Filters rows</button><button type="button" class="opt">Sorts rows</button><button type="button" class="opt">Deletes the table</button></div><p class="qf" aria-live="polite"></p></div>
+      <div class="quiz" data-q="fq-9" data-a="2" data-why="Keys are secrets. They live in environment variables, not in your code."><p class="q">9. Where should an API key live?</p><div class="opts"><button type="button" class="opt">Inside your code</button><button type="button" class="opt">In your README</button><button type="button" class="opt">In an environment variable</button></div><p class="qf" aria-live="polite"></p></div>
+      <div class="quiz" data-q="fq-10" data-a="0" data-why="2 + 2 is not 5, so the assert is false. Python shows AssertionError."><p class="q">10. What happens with <code>assert 2 + 2 == 5</code>?</p><div class="opts"><button type="button" class="opt">Python shows AssertionError</button><button type="button" class="opt">Nothing happens</button><button type="button" class="opt">It prints 5</button></div><p class="qf" aria-live="polite"></p></div>
+    </div>
+    <div class="bar"><button type="button" class="btn" id="fq-again">Try the questions again</button></div>
+
+    <h3 class="lh"><span class="ic" data-ic="do"></span>3 big challenges</h3>
+    <p class="tnote">Each one mixes things you learned. Take your time.</p>
+
+    <details class="ch" id="ch-1" name="ls">
+      <summary><span class="no">A</span><span class="lt">Treat counter<small>Python: lists, dictionaries, loops, functions</small></span><span class="tk"></span></summary>
+      <div class="lb">
+        <p class="task">Finish the function total_treats. It gets a list of dogs. It gives back how many treats they have all together.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">dogs = [
+    {"name": "Banana", "treats": 3},
+    {"name": "Max", "treats": 0},
+    {"name": "Luna", "treats": 5},
+]
+
+def total_treats(dogs):
+    total = 0
+    # Add each dog's treats to total
+    return total
+
+print(total_treats(dogs))
+</textarea>
+<script type="text/x-python" class="chk">
+assert callable(globals().get("total_treats")), "Keep the function called total_treats."
+assert total_treats(dogs) == 8, f"total_treats(dogs) gave {total_treats(dogs)!r}. It should give 8."
+assert total_treats([]) == 0, "An empty list should give 0."
+assert total_treats([{"name": "Pip", "treats": 2}]) == 2, "It must work for any list of dogs, not only this one."
+</script>
+<script type="text/x-python" class="sol">
+dogs = [
+    {"name": "Banana", "treats": 3},
+    {"name": "Max", "treats": 0},
+    {"name": "Luna", "treats": 5},
+]
+
+def total_treats(dogs):
+    total = 0
+    for dog in dogs:
+        total = total + dog["treats"]
+    return total
+
+print(total_treats(dogs))
+</script></div>
+      </div>
+    </details>
+
+    <details class="ch" id="ch-2" name="ls">
+      <summary><span class="no">B</span><span class="lt">Hungry dogs<small>Databases and functions</small></span><span class="tk"></span></summary>
+      <div class="lb">
+        <p class="task">Fix the function hungry. It should give back only the names of dogs with 0 treats. Let the database do the filtering.</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE dogs (name TEXT, age INTEGER, treats INTEGER)")
+db.executemany("INSERT INTO dogs VALUES (?, ?, ?)", [
+    ("Banana", 4, 3),
+    ("Max", 2, 0),
+    ("Luna", 6, 5),
+    ("Pip", 1, 0),
+])
+
+def hungry(db):
+    names = []
+    for row in db.execute("SELECT name FROM dogs"):
+        names.append(row[0])
+    return names
+
+print(hungry(db))
+</textarea>
+<script type="text/x-python" class="chk">
+assert callable(globals().get("hungry")), "Keep the function called hungry."
+assert sorted(hungry(db)) == ["Max", "Pip"], f"hungry(db) gave {hungry(db)}. It should give Max and Pip."
+db.execute("INSERT INTO dogs VALUES ('Rex', 1, 0)")
+assert sorted(hungry(db)) == ["Max", "Pip", "Rex"], "Ask the database with WHERE. Don't type the names yourself."
+</script>
+<script type="text/x-python" class="sol">
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE dogs (name TEXT, age INTEGER, treats INTEGER)")
+db.executemany("INSERT INTO dogs VALUES (?, ?, ?)", [
+    ("Banana", 4, 3),
+    ("Max", 2, 0),
+    ("Luna", 6, 5),
+    ("Pip", 1, 0),
+])
+
+def hungry(db):
+    names = []
+    for row in db.execute("SELECT name FROM dogs WHERE treats = 0"):
+        names.append(row[0])
+    return names
+
+print(hungry(db))
+</script></div>
+      </div>
+    </details>
+
+    <details class="ch" id="ch-3" name="ls">
+      <summary><span class="no">C</span><span class="lt">Bug hunt<small>Testing</small></span><span class="tk"></span></summary>
+      <div class="lb">
+        <p class="task">The shop gives a discount in percent. 10 percent off 100 is 90. The function has a bug. The tests catch it. Fix the function. Don't change the tests!</p>
+        <div class="code" data-mode="ex"><textarea aria-label="Your code">def price_with_discount(price, percent):
+    return price - percent
+
+assert price_with_discount(100, 10) == 90
+assert price_with_discount(50, 50) == 25
+assert price_with_discount(80, 0) == 80
+print("All tests passed!")
+</textarea>
+<script type="text/x-python" class="chk">
+assert _code.count("assert price_with_discount(") >= 3, "Keep the 3 tests. Fix the function, not the tests."
+assert price_with_discount(200, 25) == 150, "Close! Try more prices. 25 percent off 200 should be 150."
+assert price_with_discount(10, 100) == 0, "100 percent off should be 0."
+</script>
+<script type="text/x-python" class="sol">
+def price_with_discount(price, percent):
+    return price - price * percent / 100
+
+assert price_with_discount(100, 10) == 90
+assert price_with_discount(50, 50) == 25
+assert price_with_discount(80, 0) == 80
+print("All tests passed!")
+</script></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== PROJECT ===================== -->
+  <section class="unit" id="project" style="--bx:var(--b5);--uc:#ffcf4a" aria-labelledby="h-proj">
+    <div class="uh"><span class="ic" data-ic="flag"></span><h2 id="h-proj">Home project: Banana's Treat Tracker</h2><span class="cnt" id="proj-n"></span></div>
+    <p class="lede">Build one small program on your computer. It uses everything from this page. Do one part at a time. Tick it when it works.</p>
+    <ul class="check">
+      <li><button type="button" class="pt" data-tick="proj-1" aria-pressed="false"><span class="bx"></span><span><b>Python</b>Write a function add_treats(name, count). It prints how many treats the dog has now.</span></button></li>
+      <li><button type="button" class="pt" data-tick="proj-2" aria-pressed="false"><span class="bx"></span><span><b>Database</b>Save each dog and its treats in a file called treats.db with sqlite3. Use ? and commit( ).</span></button></li>
+      <li><button type="button" class="pt" data-tick="proj-3" aria-pressed="false"><span class="bx"></span><span><b>API</b>When you add a new dog, get a random dog photo link from dog.ceo with requests. Save the link too.</span></button></li>
+      <li><button type="button" class="pt" data-tick="proj-4" aria-pressed="false"><span class="bx"></span><span><b>Tests</b>Write 3 tests with pytest. Test 0 treats too. That is an edge case!</span></button></li>
+      <li><button type="button" class="pt" data-tick="proj-5" aria-pressed="false"><span class="bx"></span><span><b>Bonus</b>Make your own API with FastAPI. GET /dogs/1 shows a dog and its treats.</span></button></li>
+      <li><button type="button" class="pt" data-tick="proj-6" aria-pressed="false"><span class="bx"></span><span><b>Share it</b>Put it on GitHub. Write a README: what it does and how to run it. No keys in the code!</span></button></li>
+    </ul>
+    <div class="bub"><span class="bf"></span><p>Ask Claude for hints, not the whole answer. Try: "I am a beginner. Give me a hint for part 2. Don't write the code for me."</p></div>
+  </section>
+
+  <!-- ===================== HELP ===================== -->
+  <section class="unit" id="help" style="--bx:var(--b4);--uc:#5fc2d9" aria-labelledby="h-help">
+    <div class="uh"><span class="ic" data-ic="bulb"></span><h2 id="h-help">When you're stuck</h2></div>
+    <ul class="say lede">
+      <li>Read the last red line first. It says what went wrong.</li>
+      <li>Look at the line number. Count the lines from the top.</li>
+      <li>Check the small things: quotes " ", brackets ( ), colons : and the 4 spaces.</li>
+      <li>Press <b>Ask for help</b> under the code.</li>
+      <li>Take a short break. Come back fresh.</li>
+      <li>Being stuck is normal. It means you are learning.</li>
+    </ul>
+    <form id="ask" autocomplete="off">
+      <label for="ask-q">Ask Banana anything about these basics</label>
+      <textarea id="ask-q" rows="3" placeholder="Like: What is the difference between a list and a dictionary?"></textarea>
+      <div class="bar"><button class="btn pri" type="submit" id="ask-b">Ask for help</button></div>
+    </form>
+    <div class="hb" id="ask-a" hidden></div>
+
+    <h3 class="lh"><span class="ic" data-ic="look"></span>Free places to learn more</h3>
+    <ul class="links">
+      <li><a href="https://cs50.harvard.edu/python/">CS50's Introduction to Programming with Python</a><span>Free videos and exercises from Harvard. It covers Python and tests.</span></li>
+      <li><a href="https://automatetheboringstuff.com">Automate the Boring Stuff with Python</a><span>A friendly book. Free to read online.</span></li>
+      <li><a href="https://docs.python.org/3/tutorial/">The Python tutorial</a><span>The official one, from the people who make Python.</span></li>
+      <li><a href="https://sqlbolt.com">SQLBolt</a><span>Short SQL lessons you do in the browser.</span></li>
+      <li><a href="https://fastapi.tiangolo.com/tutorial/">FastAPI tutorial</a><span>Build APIs step by step.</span></li>
+      <li><a href="https://exercism.org/tracks/python">Exercism Python track</a><span>Free practice exercises with feedback.</span></li>
+    </ul>
+  </section>
+</main>
+<aside class="side sR" aria-hidden="true"><svg id="sideR" viewBox="0 0 100 260" shape-rendering="crispEdges"></svg></aside>
+</div>
+
+<section class="wall" id="words" aria-labelledby="h-words">
+  <h2 id="h-words">Words to know</h2>
+  <p>New words, taped on the wall. Come back here when a word feels strange.</p>
+  <ul class="stk" id="wordlist">
+    <li><b>Code</b><span>Steps you write for the computer.</span></li>
+    <li><b>Python</b><span>A language for talking to computers. Easy to read.</span></li>
+    <li><b>Output</b><span>What the code shows when it runs.</span></li>
+    <li><b>Variable</b><span>A box with a name. It holds a value.</span></li>
+    <li><b>String</b><span>Words inside quotes. "like this"</span></li>
+    <li><b>List</b><span>Many things in a row. [1, 2, 3]</span></li>
+    <li><b>Dictionary</b><span>Things with labels. {"name": "Banana"}</span></li>
+    <li><b>Loop</b><span>Do the same job many times.</span></li>
+    <li><b>Function</b><span>A recipe with a name. Use it again and again.</span></li>
+    <li><b>Bug</b><span>A mistake in code.</span></li>
+    <li><b>Error</b><span>Python telling you what went wrong. Read the last line first.</span></li>
+    <li><b>Library</b><span>Code other people wrote that you can use. Like requests.</span></li>
+    <li><b>Terminal</b><span>A window where you type commands.</span></li>
+    <li><b>API</b><span>The waiter between two programs.</span></li>
+    <li><b>Request</b><span>What you ask an API for.</span></li>
+    <li><b>Response</b><span>What the API gives back.</span></li>
+    <li><b>JSON</b><span>Text with keys and values. APIs love it.</span></li>
+    <li><b>Key</b><span>A secret password for an API. Never share it.</span></li>
+    <li><b>Database</b><span>A tidy place to keep data.</span></li>
+    <li><b>Table</b><span>Data in rows and columns. Like a chart.</span></li>
+    <li><b>SQL</b><span>The language for talking to a database.</span></li>
+    <li><b>Test</b><span>Code that checks your code.</span></li>
+    <li><b>Edge case</b><span>A strange case, like zero or an empty list.</span></li>
+  </ul>
+</section>
+</div>
+<footer class="floor">
+  <div class="sc"><svg id="floorArt" viewBox="0 0 480 64" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" role="img" aria-label="A girl with a shaggy dark haircut pats Banana the dog on a cushion by the window"></svg></div>
+  <p>Stuck? You can also ask Claude in a chat. Try: "Explain this like I'm 10, in short sentences:" and paste your code. Your ticks and your code save in this browser.</p>
+</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PAL={k:'#2a2440',y:'#ffcf4a',p:'#f39ab9',P:'#e8487a',w:'#fffaf2',l:'#c9b6ee',L:'#9b84d6',d:'#3b3157',b:'#5fc2d9'};
+const pix=(a,pal=PAL)=>`<svg viewBox="0 0 ${a[0].length} ${a.length}" shape-rendering="crispEdges" aria-hidden="true">${a.map((row,y)=>[...row].map((c,x)=>pal[c]?`<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${pal[c]}"/>`:'').join('')).join('')}</svg>`;
+const IC={
+star:["....k....","...kyk...","kkkyyykkk","kyyyyyyyk",".kyyyyyk.","..kyyyk..",".kyykyyk.",".kyk.kyk.",".kk...kk."],
+flag:["kk.......","kPkkkkk..","kPyyyyyk.","kPyyyyyyk","kPyyyyyk.","kPkkkkk..","kP.......","kP.......","kk......."],
+look:[".........","..kkkkk..",".kwwwwwk.","kwwkkkwwk","kwwkLkwwk","kwwkkkwwk",".kwwwwwk.","..kkkkk..","........."],
+bulb:["..kkkkk..",".kyyyyyk.","kyywyyyyk","kyywyyyyk","kyyyyyyyk",".kyyyyyk.","..kwwwk..","..kwwwk..","...kkk..."],
+think:["..kkkkk..",".kyyyyyk.","kyywyyyyk","kyywyyyyk","kyyyyyyyk",".kyyyyyk.","..kwwwk..","..kwwwk..","...kkk..."],
+do:["......kk.",".....kPPk","....kyyk.","...kyyk..","..kyyk...",".kyyk....","kwwk.....","kkk......","........."],
+py:["..kkkk...",".kyyyyk..",".kykyyk..",".kyyykk..","..kkyyk..","...kyyyk.","kk..kyyk.","kykkyyk..",".kyyyk..."],
+api:["....k....","...kyk...","..kkkkk..",".kwwwwwk.","kwwwlwwwk","kwwwwwwwk","kkkkkkkkk",".kPPPPPk.","........."],
+db:[".kkkkkkk.","kbbbbbbbk","kkbbbbbkk","kbkkkkkbk","kbbbbbbbk","kkbbbbbkk","kbkkkkkbk","kbbbbbbbk",".kkkkkkk."],
+test:["..kkkk...",".kwwwwk..","kwwwwwwk.","kwwPPwwk.","kwwPPwwk.",".kwwwwk..","..kkkkkk.","......kkk",".......kk"],
+check:["......P",".....PP","P...PP.","PP.PP..",".PPP...","..P...."]};
+const TICK=pix(IC.check.map(r=>r.replace(/P/g,'k')));
+const AVA=["................",".kkkkkkkkkkkkkk.",".kddddddddddddk.",".kdPPPdyyyydddk.",".kddddddddddddk.",".kddyyydwwwwddk.",".kddddddddddddk.",".kdPPdyyyyydddk.",".kddddddddddddk.",".kdwwwwdddddddk.",".kkkkkkkkkkkkkk.","..kkkkkkkkkkkk..",".kwwwwwwwwwwwwk.","kwwwwwwwwwwwwwwk","kkkkkkkkkkkkkkkk","................"];
+const BONE=["kk.....kk","kwkkkkkwk",".kwwwwwk.","kwkkkkkwk","kk.....kk"];
+const bone=(c,on)=>pix(BONE,{k:on?'#2a2440':'#a59cc0',w:on?c:'#ebe6f6'});
+
+function kit(){const o=[],r=(x,y,w,h,c,a)=>o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${a?` opacity="${a}"`:''}/>`),raw=s=>o.push(s),disc=(cx,cy,n,c)=>{for(let d=-n;d<=n;d++){const w=Math.round(Math.sqrt(n*n-d*d));r(cx-w,cy+d,2*w+1,1,c)}};return {o,r,raw,disc}}
+
+// ---------- the pixel room (from the Talent Coordinator Space)
+let WXS={kind:'rain',day:false};
+const hash=n=>{let t=Math.imul(n^0x9e3779b9,0x85ebca6b);t^=t>>>13;t=Math.imul(t,0xc2b2ae35);t^=t>>>16;return (t>>>0)/4294967296};
+const SKY={n:{clear:['#232a63','#2b3373','#353d86'],cloud:['#292c55','#303463','#393e72'],storm:['#1d1f42','#24274d','#2c2f59'],fog:['#3b3f66','#454a72','#50567e']},
+  d:{clear:['#5fb8ee','#84cdf5','#b0e2fa'],cloud:['#97a3c6','#a8b2d1','#bac3dc'],storm:['#5b6288','#676e94','#747ba0'],fog:['#bfc5d8','#cacfe0','#d6d9e7']}};
+const CLOUD={d:{partly:['#ffffff','#dce6f5'],over:['#dfe3ee','#c3c9da'],storm:['#8a90ae','#737a9a'],snow:['#e9ecf4','#cdd2e0']},
+  n:{partly:['#434a80','#363c6e'],over:['#3b406f','#31356a'],storm:['#2b2e58','#24274d'],snow:['#4a4f80','#3d4274']}};
+function skyG(r,raw,id,x,y,w,h){
+  const {kind,day}=WXS,sk=kind==='clear'||kind==='partly'?'clear':kind==='storm'||kind==='fog'?kind:'cloud',P=SKY[day?'d':'n'][sk],b1=Math.round(h*.35),b2=Math.round(h*.68);
+  const disc=(cx,cy,n,c,a)=>{for(let d=-n;d<=n;d++){const v=Math.round(Math.sqrt(n*n-d*d));r(cx-v,cy+d,2*v+1,1,c,a)}};
+  r(x,y,w,h,P[0]);r(x,y+b1,w,h-b1,P[1]);r(x,y+b2,w,h-b2,P[2]);
+  raw(`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">`);
+  const cx=x+Math.max(8,Math.round(w*.2)),cy=y+Math.min(9,Math.max(6,Math.round(h*.2))),open=kind==='clear'||kind==='partly';
+  if(open&&!day){const n=Math.round(w*h/260),band=Math.max(4,Math.round(h*.55));for(let i=0;i<n;i++)r(x+Math.floor(hash(i+500)*w),y+Math.floor(hash(i+900)*band),1,1,'#ffffff',i%3?.9:.5)}
+  if(open){if(day){disc(cx,cy,6,'#fff6c9',.35);disc(cx,cy,4,'#ffd45c');disc(cx-1,cy-1,2,'#fff2bd')}else{disc(cx,cy,4,'#fff2bd');disc(cx+2,cy-1,3,P[0])}}
+  const ck=kind==='partly'?'partly':kind==='storm'?'storm':kind==='snow'?'snow':kind==='fog'||open?null:'over';
+  if(ck){
+    const [c,sh]=CLOUD[day?'d':'n'][ck],cloud=(px,py)=>{r(px+3,py,6,1,c);r(px+1,py+1,10,1,c);r(px,py+2,13,2,c);r(px+1,py+4,11,1,sh)};
+    raw('<g class="drift">');
+    if(ck==='partly'){cloud(x+Math.round(w*.42),y+3);cloud(x+Math.round(w*.7),y+9);if(h>80)cloud(x+Math.round(w*.12),y+30)}
+    else{r(x-8,y,w+16,3,c);for(let i=0,px=x-8;px<x+w+8;i++,px+=10)cloud(px,y+(i%2?2:0));if(kind==='cloudy')for(let i=0,px=x-3;px<x+w+8;i++,px+=17)cloud(px,y+7+(i%2)*2)}
+    raw('</g>');
+  }
+  raw('</g>');
+}
+function cityG(r,list,bottom,o){
+  const day=WXS.day;
+  list.forEach(([x,w,h],i)=>{const y=bottom-h;r(x,y,w,h,day?(i%2?'#6c77a6':'#7782b0'):(i%2?'#1c2152':'#222862'));
+    for(let yy=y+o.t;yy<bottom-o.b;yy+=o.sy)for(let xx=x+o.l;xx<x+w-o.l;xx+=3){const v=(xx*7+yy*13+i)%9;if(v<3){if(day){if(v<2)r(xx,yy,o.ww,o.wh,'#b3c0e2')}else r(xx,yy,o.ww,o.wh,v||o.mono?'#ffd45c':'#ff9ec4')}}});
+}
+function wxG(r,raw,id,x,y,w,h,n){
+  const {kind,day}=WXS,K=Math.ceil(h/48),col=i=>[x+Math.floor(hash(i*2+1)*w),y+Math.floor(hash(i*2+2)*48)];
+  raw(`<g clip-path="url(#${id})">`);
+  if(kind==='rain'||kind==='drizzle'||kind==='storm'){
+    const dz=kind==='drizzle',m=Math.round(n*(dz?.5:kind==='storm'?1.35:1)),c=day?'#eef2ff':'#9aa8f2';
+    raw(`<g class="rain${dz?' slow':''}">`);
+    for(let i=0;i<m;i++){const [dx,dy]=col(i),len=dz?1+i%2:2+i%3;for(let k=-1;k<=K;k++)r(dx,dy+48*k,1,len,c,dz?.85:0)}
+    raw('</g>');
+  }
+  raw('</g>');
+}
+const GLY={B:['111.','1..1','111.','1..1','111.'],A:['.11.','1..1','1111','1..1','1..1'],N:['1..1','11.1','1.11','1..1','1..1']};
+function pxText(r,str,cx,y,s,c){let x=Math.round(cx-(str.length*5-1)*s/2);for(const ch of str){(GLY[ch]||[]).forEach((row,j)=>[...row].forEach((b,i)=>{if(b==='1')r(x+i*s,y+j*s,s,s,c)}));x+=5*s}}
+function dog(r,x,y,mode,raw){
+  const G='#f2c14e',D='#d9a23a',L='#ffe08a',E='#c98a2e',K='#2a2440',C='#ffe9a8',a=(p,q,w,h,c)=>r(x+p,y+q,w,h,c);
+  a(1,11,22,1,'rgba(23,20,43,.3)');
+  if(mode==='pet'&&raw){raw('<g class="wagA">');a(0,4,2,1,G);a(1,5,2,1,G);a(2,6,2,2,G);raw('</g><g class="wagB">');a(0,1,1,2,G);a(1,3,1,2,G);a(2,5,2,1,G);a(2,6,2,2,G);raw('</g>')}
+  else{a(0,4,2,1,G);a(1,5,2,1,G);a(2,6,2,2,G)}
+  a(3,5,13,5,G);a(5,5,9,1,L);a(4,9,11,1,D);a(3,8,5,3,G);a(2,10,4,1,C);
+  a(14,1,7,6,G);a(15,1,5,1,L);a(20,3,3,3,C);a(22,3,1,1,K);
+  a(14,2,2,5,E);a(14,6,2,1,'#b07a28');
+  if(mode===true){a(17,3,2,1,K);const z=(p,q)=>{a(p,q,3,1,'#ffffff');a(p+1,q+1,1,1,'#ffffff');a(p,q+2,3,1,'#ffffff')};z(23,-4);z(27,-9)}
+  else if(mode==='pet'){a(17,3,2,1,K);a(18,2,1,1,K);a(21,6,1,1,'#f39ab9')}
+  else{a(18,3,1,1,K);a(21,6,1,1,'#f39ab9')}
+  a(13,5,2,4,'#e8487a');a(14,9,1,1,'#ffd45c');a(15,9,7,2,G);a(20,9,2,2,C);
+}
+function girl(r,raw,x,y){
+  const HA='#1a1524',HS='#4a3d6b',SK='#f3cdb0',SD='#dcab8a',TP='#433a5e',TD='#332b4b',PK='#ff7eaa',JN='#4f5288',JD='#3e4073',K='#1f1a2b',CK='#f4efe6',a=(p,q,w,h,c)=>r(x+p,y+q,w,h,c);
+  a(-1,32,21,1,'rgba(23,20,43,.3)');
+  a(1,28,15,4,JD);a(1,24,13,4,JN);a(0,25,1,3,JN);a(2,24,8,1,'#6467a0');a(0,25,1,1,'#6467a0');
+  a(13,26,5,6,K);[[14,27],[16,27],[15,28],[14,29],[16,29],[15,30]].forEach(([p,q])=>a(p,q,1,1,CK));a(18,26,1,6,CK);
+  a(4,14,10,2,TP);a(5,16,9,8,TP);a(12,15,2,9,TD);
+  a(7,17,1,1,PK);a(9,17,1,1,PK);a(7,18,3,1,PK);a(8,19,1,1,PK);
+  a(5,23,9,1,K);for(const p of [6,8,10,12])a(p,23,1,1,'#d8d4e6');
+  a(7,13,3,1,SD);
+  a(3,6,8,6,SK);a(4,12,6,1,SK);a(10,7,1,5,SD);a(6,9,2,1,K);a(4,11,1,1,SD);
+  a(5,0,6,1,HA);a(3,1,10,1,HA);a(2,2,12,1,HA);a(1,3,14,1,HA);a(1,4,15,2,HA);
+  a(11,6,5,7,HA);a(16,8,1,4,HA);a(12,13,4,2,HA);a(11,13,1,1,HA);a(12,15,1,1,HA);a(14,15,1,2,HA);
+  a(1,6,6,1,HA);a(1,7,5,1,HA);a(2,8,3,1,HA);a(2,9,2,1,HA);a(1,10,1,2,HA);a(2,11,1,2,HA);a(8,6,1,1,HA);
+  a(5,2,3,1,HS);a(4,3,2,1,HS);a(13,7,1,4,HS);
+  a(2,13,3,2,TP);
+  raw('<g class="pat">');
+  a(0,10,3,4,TP);a(0,10,3,1,PK);a(0,12,3,1,PK);a(-1,6,3,4,TP);a(-1,7,3,1,PK);a(-1,9,3,1,PK);a(-6,5,6,2,TP);a(-6,5,1,2,PK);a(-4,5,1,2,PK);a(-2,5,1,2,PK);a(-9,5,3,2,SK);a(-10,6,1,1,SK);
+  raw('</g>');
+}
+function dogFace(r,x,y){
+  const G='#f2c14e',L='#ffe08a',E='#c98a2e',K='#2a2440',C='#ffe9a8',a=(p,q,w,h,c)=>r(x+p,y+q,w,h,c);
+  a(8,4,14,12,G);a(10,3,10,1,G);a(10,4,10,2,L);
+  a(4,5,5,10,E);a(21,5,5,10,E);a(4,14,4,2,'#b07a28');a(22,14,4,2,'#b07a28');
+  a(11,9,2,2,K);a(17,9,2,2,K);a(11,9,1,1,'#ffffff');a(17,9,1,1,'#ffffff');
+  a(11,12,8,4,C);a(14,15,2,2,'#f39ab9');a(14,12,2,2,K);a(14,14,2,1,E);
+  a(9,16,12,2,'#e8487a');a(14,18,2,2,'#ffd45c');
+}
+function cover(){
+  const {o,r,raw,disc}=kit();
+  const BC=['#e8487a','#ffd45c','#5fc2d9','#c9a7ff','#f39ab9','#fff2bd','#9b84d6'];
+  r(0,0,480,84,'#6f7fc8');for(let x=0;x<480;x+=16)r(x,0,8,82,'#7787cf');
+  r(0,82,480,2,'#4b3f73');r(0,84,480,12,'#3f3358');for(let x=6;x<480;x+=22)r(x,84,1,12,'#352b4b');r(0,90,480,1,'#352b4b');
+  r(16,18,50,66,'#4e3f7a');r(19,21,44,60,'#3a2f60');for(const y of [35,50,65,80])r(19,y,44,2,'#4e3f7a');
+  [[35,58],[50,46],[65,58],[80,52]].forEach(([y,end],s)=>{let x=21,i=s*3;while(x<end){const w=2+(i*7%3),h=8+(i*5%5);r(x,y-h,w,h,BC[i%7]);x+=w+1;i++}});
+  r(50,45,7,5,'#d9785a');r(51,40,2,5,'#5fb57a');r(54,39,2,6,'#6cc287');r(54,74,7,6,'#ffd45c');r(54,76,7,1,'#e8a92f');
+  raw('<polygon points="414,32 436,32 454,84 396,84" fill="#fff2bd" opacity=".12"/>');
+  r(424,32,2,50,'#3b3157');r(418,82,14,2,'#3b3157');r(416,20,18,2,'#f39ab9');r(414,22,22,10,'#f39ab9');r(414,30,22,2,'#e07fa3');r(417,23,3,6,'#fbd3e2');
+  r(442,73,26,3,'#9b84d6');r(440,76,30,8,'#9b84d6');r(444,72,22,1,'#b9a6ea');r(440,80,30,1,'#8570c4');
+  r(446,14,22,18,'#3b3157');r(448,16,18,14,'#bfe3ee');r(448,24,18,6,'#6cc287');disc(461,19,2,'#fff2bd');
+  raw('<g transform="translate(80 0)">');
+  r(16,10,102,54,'#efe9fa');skyG(r,raw,'wclip',20,14,94,46);
+  cityG(r,[[20,10,16],[30,8,25],[38,12,12],[50,9,29],[59,11,18],[70,7,22],[77,12,31],[89,8,14],[97,10,24],[107,7,18]],60,{t:2,b:2,sy:3,l:1,ww:2,wh:1});
+  wxG(r,raw,'wclip',20,14,94,46,58);
+  r(66,14,2,46,'#efe9fa');r(20,36,94,2,'#efe9fa');
+  r(92,54,8,8,'#d9785a');r(92,54,8,1,'#e8916f');r(93,48,2,6,'#5fb57a');r(96,45,2,9,'#6cc287');r(98,50,2,4,'#4fa36b');
+  r(102,57,7,5,'#fffaf2');r(109,58,2,1,'#fffaf2');r(110,59,1,2,'#fffaf2');r(102,57,7,1,'#c98a2e');
+  r(12,62,110,4,'#e2d9f5');r(12,66,110,1,'#b9aedb');
+  r(8,6,124,2,'#3b3157');for(const x of [8,114]){r(x,8,14,64,'#f39ab9');r(x+3,8,2,64,'#e07fa3');r(x+9,8,2,64,'#e07fa3');r(x,70,14,2,'#e07fa3')}
+  r(22,71,92,2,'#8b78bd');r(24,73,88,11,'#5a4a86');r(27,75,82,7,'#3e3266');for(let i=0;i<26;i++)r(28+i*3,76,2,6,BC[i%6]);
+  r(36,88,90,6,'#f39ab9');r(36,90,90,1,'#fbd3e2');r(36,92,90,1,'#e07fa3');for(let x=36;x<126;x+=3){r(x,87,1,1,'#fbd3e2');r(x,94,1,1,'#fbd3e2')}
+  r(34,69,62,3,'#f39ab9');r(34,69,62,1,'#fbd3e2');r(36,66,8,3,'#c9a7ff');dog(r,46,58,false);
+  r(129,56,2,22,'#3f8f5c');r(133,60,2,18,'#3f8f5c');r(123,62,6,3,'#5fb57a');r(135,58,7,3,'#5fb57a');r(125,68,5,3,'#4fa36b');r(135,66,6,3,'#4fa36b');r(128,53,4,4,'#6cc287');r(132,57,4,3,'#6cc287');r(122,72,6,3,'#6cc287');
+  r(125,76,14,3,'#e8916f');r(126,79,12,9,'#d9785a');r(133,79,5,9,'#c2654b');
+  r(178,26,72,40,'#cfe6ff',.12);
+  r(150,22,82,2,'#8f583f');r(156,24,2,3,'#8f583f');r(224,24,2,3,'#8f583f');
+  let bx=154;[[3,10,'#e8487a'],[4,8,'#ffd45c'],[3,11,'#5fc2d9'],[4,9,'#a98be0'],[2,10,'#fff2bd'],[4,8,'#f39ab9'],[3,10,'#7a68a8'],[4,11,'#5fc2d9'],[3,9,'#e8487a']].forEach(([w,h,c])=>{r(bx,22-h,w,h,c);r(bx,24-h,w,1,'#ffffff',.35);bx+=w+1});
+  r(199,12,8,5,'#ffcf4a');r(197,13,2,2,'#ffcf4a');r(207,13,2,2,'#ffcf4a');r(202,17,2,3,'#ffcf4a');r(199,20,8,2,'#e8a92f');
+  r(214,17,8,5,'#d9785a');r(215,12,2,5,'#5fb57a');r(218,11,2,6,'#6cc287');r(220,13,2,4,'#4fa36b');
+  r(238,8,16,18,'#3b3157');r(239,9,14,16,'#fffaf2');const P='#e8487a';r(242,13,3,1,P);r(247,13,3,1,P);r(241,14,10,2,P);r(242,16,8,1,P);r(243,17,6,1,P);r(244,18,4,1,P);r(245,19,2,1,P);
+  r(262,12,34,30,'#fffaf2');r(262,12,34,6,'#e8487a');r(267,10,2,4,'#3b3157');r(289,10,2,4,'#3b3157');r(296,13,1,29,'#000000',.15);
+  for(let i=0;i<20;i++)r(265+(i%5)*6,21+(i/5|0)*5,4,3,i<11?'#d8ccef':i===11?'#f39ab9':'#efe9f8');
+  disc(311,52,6,'#3b3157');disc(311,52,5,'#fffaf2');r(311,48,1,4,'#2a2440');r(311,52,3,1,'#2a2440');
+  r(140,84,168,3,'#000000',.2);
+  r(146,66,160,3,'#c9875f');r(146,66,160,1,'#e0a37a');r(146,69,160,2,'#8f583f');r(150,71,4,13,'#8f583f');r(152,71,2,13,'#7a4a35');
+  r(268,71,34,13,'#b0734f');r(268,77,34,1,'#8f583f');r(282,73,6,1,'#ffd45c');r(282,80,6,1,'#ffd45c');
+  r(202,74,24,3,'#e8487a');r(202,74,24,1,'#f39ab9');r(212,77,3,6,'#3b3157');r(205,83,18,1,'#3b3157');r(205,84,2,1,'#3b3157');r(221,84,2,1,'#3b3157');
+  raw('<polygon points="164,48 175,48 188,66 152,66" fill="#fff2bd" opacity=".22"/>');
+  r(156,63,10,3,'#3b3157');r(160,47,2,16,'#3b3157');r(160,45,6,2,'#3b3157');r(165,40,9,1,'#ffcf4a');r(164,41,11,6,'#ffcf4a');r(164,46,11,2,'#e8a92f');r(166,42,3,2,'#fff2bd');
+  r(176,60,6,6,'#e8487a');r(176,60,6,1,'#5a3a2a');r(182,61,2,1,'#e8487a');r(183,62,1,2,'#e8487a');r(182,64,2,1,'#e8487a');r(177,61,1,4,'#f39ab9');r(178,55,1,3,'#ffffff',.55);r(180,53,1,3,'#ffffff',.45);
+  // monitor with code on it
+  r(186,32,56,28,'#2a2440');r(189,35,50,22,'#231d3d');r(189,35,50,3,'#f39ab9');r(191,36,12,1,'#fffaf2');
+  [[191,40,4,'#ff7eaa'],[196,40,12,'#fff2bd'],[194,43,6,'#8fe3ff'],[201,43,10,'#ffd45c'],[194,46,9,'#c9a7ff'],[204,46,5,'#fff2bd'],[191,49,5,'#ff7eaa'],[197,49,12,'#ffd45c'],[191,52,3,'#9aa8f2']].forEach(([x,y,w,c])=>r(x,y,w,1,c));
+  raw('<g class="blink">');r(195,52,2,2,'#ffffff');raw('</g>');
+  r(216,38,21,17,'#2f2852');r(218,41,10,1,'#fffaf2');r(218,44,7,1,'#fffaf2');r(218,47,14,1,'#ffd45c');r(218,50,9,1,'#fffaf2');
+  r(242,34,2,26,'#000000',.15);r(211,60,6,4,'#3b3157');r(205,64,18,2,'#3b3157');
+  r(245,65,24,1,'#e8487a');r(246,62,10,3,'#fffaf2');r(258,62,10,3,'#fff4e6');r(256,61,2,4,'#e8487a');r(248,63,6,1,'#c9b6ee');r(260,63,6,1,'#c9b6ee');
+  r(272,64,2,2,'#f39ab9');r(274,64,9,2,'#ffcf4a');r(283,64,2,2,'#f5d6b8');r(285,64,1,2,'#3b3157');
+  raw('</g>');
+  const LC=['#ff8fb3','#ffd45c','#8fe3ff','#c9a7ff'];
+  for(let x=0;x<480;x++){const y=2+Math.round(3*Math.sin(Math.PI*(x%40)/40));r(x,y,1,1,'#2b2350');if(x%10===5){const c=LC[(x/10|0)%4];r(x-1,y,3,3,c,.3);r(x,y+1,1,2,c)}}
+  return o.join('');
+}
+function sideL(){
+  const {o,r,raw}=kit();
+  r(14,18,72,150,'#efe9fa');skyG(r,raw,'rl',18,22,64,142);
+  cityG(r,[[18,10,30],[28,9,44],[37,12,22],[49,8,52],[57,13,34],[70,12,26]],164,{t:3,b:3,sy:4,l:2,ww:2,wh:2});
+  wxG(r,raw,'rl',18,22,64,142,46);
+  r(49,22,2,142,'#efe9fa');r(18,92,64,2,'#efe9fa');
+  r(10,164,80,5,'#e2d9f5');r(10,169,80,1,'#b9aedb');
+  r(22,156,8,8,'#d9785a');r(23,150,2,6,'#5fb57a');r(26,147,2,9,'#6cc287');r(28,152,2,4,'#4fa36b');
+  r(64,158,9,6,'#fffaf2');r(73,159,2,1,'#fffaf2');r(74,160,1,2,'#fffaf2');r(64,158,9,1,'#c98a2e');
+  r(8,12,84,2,'#3b3157');
+  for(const x of [4,82]){r(x,14,14,172,'#f39ab9');r(x+3,14,2,172,'#e07fa3');r(x+9,14,2,172,'#e07fa3');r(x,112,14,3,'#ffd45c')}
+  r(20,200,60,32,'#e2d9f5');for(let x=22;x<78;x+=6)r(x,202,4,28,'#f3eefb');r(20,232,4,4,'#b9aedb');r(76,232,4,4,'#b9aedb');
+  return o.join('');
+}
+function sideR(){
+  const {o,r}=kit(),BC=['#f39ab9','#ffd45c','#5fc2d9','#c9a7ff'],sag=x=>8+Math.round(3*Math.sin(Math.PI*(x-2)/96));
+  for(let x=2;x<98;x++)r(x,sag(x),1,1,'#2b2350');
+  for(let i=0;i<8;i++){const x=6+i*11,y=sag(x+3);for(let j=0;j<4;j++)r(x+j,y+1+2*j,7-2*j,2,BC[i%4])}
+  r(49,22,2,2,'#3b3157');for(let t=0;t<8;t++){r(48-Math.floor(t*2.4),23+t,1,1,'#3b3157');r(51+Math.floor(t*2.4),23+t,1,1,'#3b3157')}
+  r(18,30,64,18,'#c9875f');r(18,30,64,2,'#e0a37a');r(18,46,64,2,'#8f583f');pxText(r,'BANANA',50,34,2,'#2a2440');
+  r(22,60,56,50,'#3b3157');r(25,63,50,44,'#fde4e1');r(29,67,2,2,'#f39ab9');r(68,98,2,2,'#f39ab9');dogFace(r,35,72);
+  r(24,124,52,5,'#8f583f');r(24,124,52,1,'#c9875f');for(const x of [33,49,65])r(x,129,2,4,'#3b3157');
+  r(31,131,1,8,'#e8487a');r(36,131,1,8,'#e8487a');r(32,130,4,1,'#e8487a');r(33,139,2,32,'#e8487a');r(32,171,4,4,'#b9aedb');
+  for(let j=0;j<6;j++)r(44+j,134+2*j,12-2*j,2,'#5fc2d9');r(47,136,1,1,'#ffffff');r(52,136,1,1,'#ffffff');r(49,140,1,1,'#ffffff');
+  r(62,130,8,4,'#ffd45c');r(60,133,12,15,'#ffd45c');r(70,133,2,15,'#e8a92f');r(65,137,1,1,'#3b3157');r(65,141,1,1,'#3b3157');
+  const paw=(x,y)=>{r(x,y+4,6,4,'#fde4e1');r(x-1,y+1,2,2,'#fde4e1');r(x+1,y-1,2,2,'#fde4e1');r(x+4,y-1,2,2,'#fde4e1');r(x+6,y+1,2,2,'#fde4e1')};
+  paw(30,198);paw(58,216);paw(36,236);
+  return o.join('');
+}
+function floorArt(){
+  const {o,r,raw,disc}=kit();
+  r(0,0,480,46,'#6f7fc8');for(let x=0;x<480;x+=16)r(x,0,8,44,'#7787cf');r(0,44,480,2,'#4b3f73');r(0,46,480,18,'#3f3358');for(let x=6;x<480;x+=22)r(x,46,1,18,'#352b4b');r(0,53,480,1,'#352b4b');
+  r(36,4,88,36,'#efe9fa');skyG(r,raw,'rf',40,8,80,28);
+  cityG(r,[[40,8,12],[48,6,16],[54,10,9],[64,7,18],[71,9,11],[80,6,15],[86,12,10],[98,8,17],[106,7,12],[113,7,9]],36,{t:2,b:2,sy:3,l:1,ww:1,wh:1,mono:1});
+  wxG(r,raw,'rf',40,8,80,28,34);
+  r(79,8,2,28,'#efe9fa');r(32,40,96,3,'#e2d9f5');
+  r(28,1,104,2,'#3b3157');r(30,3,12,43,'#f39ab9');r(33,3,2,43,'#e07fa3');r(118,3,12,43,'#f39ab9');r(124,3,2,43,'#e07fa3');
+  r(219,4,2,4,'#3b3157');r(194,8,52,14,'#fffaf2');r(194,8,52,2,'#f39ab9');r(194,20,52,2,'#e2d9f5');pxText(r,'BANANA',220,13,1,'#e8487a');
+  r(182,58,76,2,'rgba(23,20,43,.35)');r(186,52,68,6,'#c2396a');r(184,47,72,8,'#e8487a');r(188,45,64,3,'#f39ab9');r(192,46,56,4,'#fbd3e2');
+  dog(r,206,35,'pet',raw);
+  raw('<g class="float">');[[1,0,1],[3,0,1],[0,1,5],[0,2,5],[1,3,3],[2,4,1]].forEach(([p,q,w])=>r(212+p,28+q,w,1,'#ff7eaa'));r(213,29,1,1,'#ffd3e2');raw('</g>');
+  girl(r,raw,232,30);
+  r(266,56,14,4,'#5fc2d9');r(267,55,12,1,'#c98a2e');r(266,59,14,1,'#3f8fb0');
+  r(284,56,14,4,'#c9a7ff');r(285,55,12,1,'#bfe3ee');r(284,59,14,1,'#9b84d6');
+  disc(306,58,2,'#e8487a');r(305,57,1,1,'#ffffff');
+  r(162,57,10,2,'#fffaf2');r(160,56,3,4,'#fffaf2');r(171,56,3,4,'#fffaf2');
+  r(385,24,2,20,'#3f8f5c');r(379,30,6,3,'#5fb57a');r(388,27,7,3,'#5fb57a');r(381,36,5,3,'#4fa36b');r(388,34,6,3,'#6cc287');r(384,20,4,4,'#6cc287');
+  r(380,44,14,4,'#e8916f');r(381,48,12,10,'#d9785a');r(388,48,5,10,'#c2654b');
+  raw('<polygon points="424,20 446,20 462,60 408,60" fill="#fff2bd" opacity=".12"/>');
+  r(434,20,2,38,'#3b3157');r(428,58,14,2,'#3b3157');r(426,10,18,2,'#ffd45c');r(424,12,22,8,'#ffd45c');r(424,18,22,2,'#e8a92f');
+  return o.join('');
+}
+const FACE=(()=>{const {o,r}=kit();dogFace(r,0,0);return `<svg viewBox="3 2 24 19" shape-rendering="crispEdges" aria-hidden="true">${o.join('')}</svg>`})();
+function paint(){
+  const h=new Date().getHours();WXS={kind:'rain',day:h>=6&&h<18};
+  const desc=WXS.day?'a rainy day':'a rainy night';
+  $('#art').innerHTML=cover();$('#sideL').innerHTML=sideL();$('#sideR').innerHTML=sideR();$('#floorArt').innerHTML=floorArt();
+  $('#art').setAttribute('aria-label',`Pixel-art room on ${desc} with Banana the dog on the window seat and a desk with a lamp, a mug and a monitor showing code`);
+}
+
+// ---------- saved state
+const LS='se-space-step1-v1';
+const S={done:{},quiz:{},code:{},big:false};
+let lsOK=true;
+try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o&&typeof o==='object'){for(const k of ['done','quiz','code'])if(o[k]&&typeof o[k]==='object')S[k]=o[k];S.big=!!o.big}}catch(e){lsOK=false}
+let lsT=0;
+function saveLocal(){clearTimeout(lsT);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function saveDraft(){clearTimeout(lsT);lsT=setTimeout(saveLocal,400)}
+addEventListener('pagehide',saveLocal);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLocal()});
+function save(){saveLocal();cloudSave()}
+
+// optional sync to the Claude account when this page runs as a Claude artifact
+let ref=null,synced=false,dirty=false,cloudT=0,wq=Promise.resolve();
+function cloudSave(){
+  if(!ref||!synced)return;dirty=true;clearTimeout(cloudT);
+  cloudT=setTimeout(()=>{const d=JSON.parse(JSON.stringify({done:S.done,quiz:S.quiz,updated:new Date().toISOString()}));wq=wq.then(()=>ref.set(d)).catch(()=>{}).then(()=>{dirty=false})},800);
+}
+async function cloud(){
+  try{
+    if(!(window.claude&&typeof window.claude.use==='function'))return;
+    const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    ref=db.doc('data/users/'+id+'/progress');
+    ref.onSnapshot(s=>{
+      if(s.metadata&&s.metadata.fromCache&&!synced)return;
+      const d=s.exists?s.data():null;
+      if(!synced){
+        synced=true;
+        if(d){for(const k of ['done','quiz']){const src=d[k]||{};for(const x in src)if(!(x in S[k]))S[k][x]=src[x]}}
+        cloudSave();
+        $('#status').textContent='Your progress saves to your Claude account.';
+      }else if(d&&!dirty){S.done={...(d.done||{})};S.quiz=JSON.parse(JSON.stringify(d.quiz||{}))}
+      saveLocal();renderAll();
+    },()=>{});
+  }catch(e){}
+}
+
+// ---------- items and progress
+const ITEMS=$$('.ls,.ch');
+const unitOf=id=>id.split('-')[0];
+const UCOL={start:'#f39ab9',py:'#9b84d6',api:'#e8487a',db:'#5fc2d9',t:'#ffcf4a',ch:'#ff7eaa'};
+const UNAME={start:'Start',py:'Python',api:'APIs',db:'Databases',t:'Testing',ch:'Final check'};
+const titleOf=el=>{const t=$('.lt',el);return t?t.firstChild.textContent.trim():el.id};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function renderAll(){
+  let n=0;const per={};
+  ITEMS.forEach(el=>{const d=!!S.done[el.id],u=unitOf(el.id);per[u]=per[u]||[0,0];per[u][1]++;if(d){n++;per[u][0]++}
+    el.classList.toggle('done',d);const tk=$('.tk',el);if(tk){tk.innerHTML=d?TICK:'';tk.setAttribute('aria-label',d?'Done':'Not done yet');tk.setAttribute('role','img')}});
+  $('#bones').innerHTML=ITEMS.map(el=>`<span title="${esc(UNAME[unitOf(el.id)]+' · '+titleOf(el))}">${bone(UCOL[unitOf(el.id)],!!S.done[el.id])}</span>`).join('');
+  $('#jn').innerHTML=`<b>${n} of ${ITEMS.length}</b> cards done. Each card you finish gives Banana a treat.`;
+  for(const u in per){const t=`${per[u][0]}/${per[u][1]}`;$$(`[data-c="${u}"]`).forEach(e=>e.textContent=t);$$(`[data-cnt="${u}"]`).forEach(e=>e.textContent=`${per[u][0]} of ${per[u][1]} done`)}
+  const nx=ITEMS.find(el=>!S.done[el.id]);
+  $('#nt').textContent=nx?`${UNAME[unitOf(nx.id)]} · ${titleOf(nx)}`:'All cards done! Try the home project.';
+  $('#nx').textContent=nx?'Open it':'Go to the project';
+  $('#win').hidden=n<ITEMS.length;
+  $$('[data-tick]').forEach(b=>{const on=!!S.done[b.dataset.tick];b.setAttribute('aria-pressed',String(on));if(b.classList.contains('did'))b.textContent=on?'Done! Tap to undo':'I did it on my computer';const bx=$('.bx',b);if(bx)bx.innerHTML=on?TICK:''});
+  const pd=$$('.pt').filter(b=>S.done[b.dataset.tick]).length;$('#proj-n').textContent=`${pd} of 6 done`;
+  $$('.quiz').forEach(paintQuiz);renderScore();
+}
+function nextAfter(id){const i=ITEMS.findIndex(el=>el.id===id);return ITEMS.slice(i+1).find(el=>!S.done[el.id])||ITEMS.find(el=>!S.done[el.id])}
+function openItem(el,scroll){if(!el)return;el.open=true;if(scroll)requestAnimationFrame(()=>el.scrollIntoView({block:'start',behavior:reduced()?'auto':'smooth'}))}
+function markDone(id,on,party){
+  if(on)S.done[id]=1;else delete S.done[id];save();renderAll();
+  if(on&&party){const n=ITEMS.filter(el=>S.done[el.id]).length;toast(n===ITEMS.length?'Every card is done! Banana is so proud of you.':`Banana got a treat! ${n} of ${ITEMS.length} done.`)}
+}
+let tT=0;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{t.hidden=true},4000)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copied!');return true}catch(e){toast("Couldn't copy here. Select the text and copy it yourself.");return false}}
+
+// ---------- Python runner (Pyodide, in a worker so Stop works)
+const PYURL=window.PYODIDE_URL||'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+async function pyRun(py,m,send){
+  let out='';
+  const o=s=>{out+=s+'\n';send({type:'out',text:s+'\n'})};
+  py.setStdout({batched:o});py.setStderr({batched:o});
+  const end={type:'end'};let g=null;
+  try{
+    await py.loadPackagesFromImports(m.code);
+    g=py.toPy({});
+    await py.runPythonAsync(m.code,{globals:g});
+    if(m.check){
+      g.set('_out',out);g.set('_code',m.code);
+      try{await py.loadPackagesFromImports(m.check);await py.runPythonAsync(m.check,{globals:g});end.pass=true}
+      catch(err){end.fail=String(err&&err.message||err)}
+    }
+  }catch(err){end.error=String(err&&err.message||err)}
+  finally{try{g&&g.destroy()}catch(e){}}
+  send(end);
+}
+const WSRC=`let py=null,boot=null;
+const pyRun=${pyRun.toString()};
+self.onmessage=async e=>{const m=e.data;
+  if(m.type==='boot'){boot=boot||(async()=>{importScripts(m.url+'pyodide.js');py=await loadPyodide({indexURL:m.url});py.setStdin({stdin:()=>null})})();
+    try{await boot;postMessage({type:'ready'})}catch(err){postMessage({type:'bootfail',text:String(err&&err.message||err)})}return}
+  await boot;await pyRun(py,m,x=>{x.id=m.id;postMessage(x)})};`;
+const R={w:null,py:null,mode:null,boot:null,seq:0,cb:{},cur:null,q:Promise.resolve()};
+function bootW(){return new Promise((res,rej)=>{let w;try{w=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'})))}catch(e){rej(e);return}
+  let ready=false;
+  w.onmessage=e=>{const m=e.data;if(m.type==='ready'){ready=true;R.w=w;R.mode='w';res()}else if(m.type==='bootfail'){w.terminate();rej(new Error(m.text))}else{const c=R.cb[m.id];if(c)c(m)}};
+  w.onerror=e=>{if(!ready){w.terminate();rej(new Error('worker'))}};
+  w.postMessage({type:'boot',url:PYURL})})}
+function bootM(){return new Promise((res,rej)=>{const go=async()=>{try{R.py=await window.loadPyodide({indexURL:PYURL});R.py.setStdin({stdin:()=>null});R.mode='m';res()}catch(e){rej(e)}};
+  if(window.loadPyodide){go();return}const s=document.createElement('script');s.src=PYURL+'pyodide.js';s.onload=go;s.onerror=()=>rej(new Error('script'));document.head.appendChild(s)})}
+function ensure(){if(!R.boot){R.boot=bootW().catch(()=>bootM());R.boot.catch(()=>{R.boot=null})}return R.boot}
+function run(code,check,onOut){
+  const p=R.q.then(async()=>{await ensure();return new Promise(res=>{
+    const cb=m=>{if(m.type==='out')onOut(m.text);else if(m.type==='end'){R.cur=null;res(m)}};
+    if(R.mode==='w'){const id=++R.seq;R.cb[id]=m=>{if(m.type==='end')delete R.cb[id];cb(m)};R.cur={id,res};R.w.postMessage({id,code,check})}
+    else pyRun(R.py,{code,check},cb);
+  })});
+  R.q=p.catch(()=>{});return p;
+}
+function stopPy(){if(R.mode==='w'&&R.cur){const c=R.cur;R.cur=null;delete R.cb[c.id];try{R.w.terminate()}catch(e){}R.w=null;R.mode=null;R.boot=null;c.res({type:'end',stopped:true})}}
+
+const HINT={
+NameError:"Python doesn't know this name. Check the spelling. Did you make the box first?",
+SyntaxError:"Something is written the wrong way. Check the quotes \" \", brackets ( ), commas and colons :",
+IndentationError:"The spaces at the start of a line are wrong. Lines inside if, for or def need 4 spaces.",
+TabError:"Tabs and spaces are mixed. Use 4 spaces.",
+TypeError:"Two things don't fit together. Like words plus numbers. Or a function got the wrong number of inputs.",
+IndexError:"That spot in the list doesn't exist. Python counts from 0!",
+KeyError:"That key is not in the dictionary. Check the spelling of the key.",
+ZeroDivisionError:"You divided by zero. Nobody can do that. Not even computers!",
+AssertionError:"A check failed. Something was not what the assert said. That's how tests catch bugs!",
+EOFError:"input( ) can't ask questions on this page. Put the answer in a box instead, like name = \"Sam\".",
+ModuleNotFoundError:"This page doesn't have that library. Try this code on your computer.",
+AttributeError:"That thing can't do that. Check the word after the dot.",
+ValueError:"The kind of thing is right, but the value is not. Like max( ) of an empty list.",
+OperationalError:"The database didn't understand. Check the SQL words and the table name.",
+IntegrityError:"The database said no. A value breaks a rule of the table.",
+ProgrammingError:"The SQL and the values don't match. Count the ? marks and the values."};
+function parseErr(t){
+  const L=String(t).replace(/\s+$/,'').split('\n');let i=L.findIndex(l=>l.includes('File "<exec>"'));
+  const body=(i<0?L.slice(-3):L.slice(i)).map(l=>l.replace(/^\s*File "<exec>", /,'').replace(', in <module>','')).join('\n');
+  const last=(L[L.length-1]||'').trim(),m=/^([A-Za-z_][\w.]*)(?::\s?(.*))?$/.exec(last);
+  const lines=[...body.matchAll(/line (\d+)/g)];
+  return {body,type:m?m[1].split('.').pop():'',msg:m&&m[2]||'',line:lines.length?lines[lines.length-1][1]:''};
+}
+function failMsg(t){
+  const e=parseErr(t);
+  if(e.type==='AssertionError')return e.msg||'Not quite yet. Read the task again.';
+  if(e.type==='NameError'){const m=/name '(\w+)'/.exec(e.msg);if(m)return `I can't find ${m[1]}. Did you make it? Check the spelling.`}
+  return (HINT[e.type]||'Something is different from the task.')+(e.msg?` (${e.msg})`:'');
+}
+
+// ---------- code boxes
+const BTN=(cls,label,act)=>`<button type="button" class="btn ${cls}" data-a="${act}">${label}</button>`;
+const fit=ta=>{ta.rows=Math.min(30,Math.max(3,ta.value.split('\n').length+1))};
+function setup(box){
+  const ta=$('textarea',box),card=box.closest('.ls,.ch'),cid=card?card.id:'free',idx=card?$$('.code',card).indexOf(box):0,key=cid+'-'+idx,mode=box.dataset.mode||'run';
+  box.dataset.key=key;box.dataset.cid=cid;
+  ta.dataset.orig=ta.value;
+  if(typeof S.code[key]==='string')ta.value=S.code[key];
+  for(const [k,v] of [['spellcheck','false'],['autocapitalize','off'],['autocomplete','off'],['autocorrect','off'],['wrap','off']])ta.setAttribute(k,v);
+  ta.id='ta-'+key;fit(ta);
+  const lbl=document.createElement('p');lbl.className='lbl';
+  lbl.innerHTML=mode==='home'?'<span class="chip">Run this on your computer</span> You can copy it.':mode==='ex'?'Your code goes here. Change it, then press <b>Check my answer</b>.':'Example code. You can change it and run it again.';
+  ta.before(lbl);
+  const bar=document.createElement('div');bar.className='bar';
+  bar.innerHTML=(mode!=='home'?BTN('run','Run','run'):'')+(mode==='ex'?BTN('chk','Check my answer','check'):'')+BTN('','Stop','stop')+(mode!=='home'?BTN('','Start over','reset'):'')+BTN('','Copy','copy')+BTN('','Ask for help','help');
+  $('[data-a=stop]',bar).hidden=true;
+  ta.after(bar);
+  const res=document.createElement('div');res.className='res';res.hidden=true;res.innerHTML='<pre class="out" aria-live="polite"></pre><div class="fb" hidden></div>';bar.after(res);
+  const hb=document.createElement('div');hb.className='hb';hb.hidden=true;res.after(hb);
+  const s=$('script.sol',box);
+  if(mode==='ex'&&s){const w=document.createElement('div');w.className='solw';w.hidden=true;w.innerHTML='<p>Here is one answer. Try to type it yourself. That helps you remember.</p><pre class="out sol"></pre><div class="bar"><button type="button" class="btn" data-a="use">Put it in the box</button></div>';$('.sol',w).textContent=s.textContent.trim();hb.after(w)}
+}
+function fbInto(fb,kind,msg,btns){
+  fb.className='fb '+kind;fb.hidden=false;
+  fb.innerHTML=`<span class="ic">${pix(kind==='pass'?IC.star:IC.bulb)}</span><div><p></p><div class="bar">${btns||''}</div></div>`;
+  $('p',fb).textContent=msg;
+}
+function feedback(box,kind,msg){
+  let b='';
+  if(kind==='pass')b='<button type="button" class="btn pri" data-next>Next card</button>';
+  else{b=BTN('','Ask for help','help');if(box.dataset.mode==='ex'&&$('.solw',box))b+=BTN('','Show me an answer','show')}
+  fbInto($('.res .fb',box),kind,msg,b);
+}
+async function go(box,check){
+  const ta=$('textarea',box),res=$('.res',box),out=$('.out',res),fb=$('.fb',res),bar=$('.bar',box),stop=$('[data-a=stop]',bar);
+  const code=ta.value,ck=check?(($('script.chk',box)||{}).textContent||''):'';
+  res.hidden=false;fb.hidden=true;out.textContent='';
+  const btns=$$('[data-a=run],[data-a=check]',bar);btns.forEach(x=>x.disabled=true);stop.hidden=false;
+  const done=()=>{btns.forEach(x=>x.disabled=false);stop.hidden=true};
+  const dim=t=>{const s=document.createElement('span');s.className='dim';s.textContent=t;out.append(s)};
+  let tm=0;
+  if(!R.mode){const t0=Date.now(),tick=()=>{out.textContent='';dim(`Banana is fetching Python… ${Math.round((Date.now()-t0)/1000)} s\nThe first time can take a little while.`)};tick();tm=setInterval(tick,1000)}
+  try{await ensure()}catch(e){clearInterval(tm);out.textContent='';dim('Python could not start.');feedback(box,'err',"Python can't start here. Check your internet. You can also copy the code and try it in Thonny or at python.org/shell.");done();return}
+  clearInterval(tm);out.textContent='';
+  const slow=setTimeout(()=>{if(!out.textContent)dim('Still running… If it never stops, press Stop. A loop might go on forever.')},5000);
+  const r=await run(code,ck||null,s=>{const d=$('.dim',out);if(d)d.remove();out.append(document.createTextNode(s))});
+  clearTimeout(slow);done();
+  if(r.stopped){dim('\nStopped.');feedback(box,'err','You stopped the code. If it ran forever, look at your loop. Does it ever end?');return}
+  if(r.error){
+    const e=parseErr(r.error),sp=document.createElement('span');sp.className='er';sp.textContent=(out.textContent?'\n':'')+e.body;out.append(sp);
+    feedback(box,'err',(HINT[e.type]||'Something went wrong. Read the last red line.')+(e.line?` Look at line ${e.line}.`:''));
+    return;
+  }
+  if(!out.textContent)dim('Nothing was printed. That can be OK. Use print( ) to see things.');
+  if(check){
+    if(r.pass){feedback(box,'pass','Yes! You did it! Banana got a treat.');if(!S.done[box.dataset.cid])markDone(box.dataset.cid,true,true)}
+    else feedback(box,'fail','Almost! '+failMsg(r.fail||''));
+  }
+}
+
+// ---------- quizzes
+function paintQuiz(q){
+  const id=q.dataset.q,a=+q.dataset.a,st=S.quiz[id]||{},w=Array.isArray(st.w)?st.w:[];
+  $$('.opt',q).forEach((b,i)=>{b.classList.toggle('right',!!st.ok&&i===a);b.classList.toggle('wrong',w.includes(i)&&!(st.ok&&i===a))});
+  $('.qf',q).textContent=st.ok?'Yes! '+(q.dataset.why||''):w.length?'Not quite. Try another one.':'';
+}
+function answer(b){
+  const q=b.closest('.quiz'),id=q.dataset.q,a=+q.dataset.a,i=$$('.opt',q).indexOf(b),st=S.quiz[id]||{};
+  if(st.ok)return;
+  st.w=Array.isArray(st.w)?st.w:[];
+  if(i===a){st.ok=1;if(!st.f)st.f='r'}else{if(!st.f)st.f='w';if(!st.w.includes(i))st.w.push(i)}
+  S.quiz[id]=st;save();paintQuiz(q);renderScore();
+}
+function renderScore(){
+  const ids=$$('.fq .quiz').map(q=>q.dataset.q),st=ids.map(i=>S.quiz[i]||{}),ans=st.filter(s=>s.ok).length,right=st.filter(s=>s.f==='r').length;
+  $('#score').textContent=ans<ids.length?`${ans} of ${ids.length} answered`:`${right} of ${ids.length} right on the first try`;
+  $('#score-note').textContent=ans<ids.length?'Only your first try counts for the score. You can try again any time.':right>=8?'Great job! You really know the basics.':right>=5?'Good work! Read the cards for the ones you missed. Then try again.':"That's OK. Go back to the cards. Then try again. You'll get there.";
+}
+
+// ---------- pretend API
+const P={t:3,last:-1,tm:[]};
+const API=[['GET','/dogs',()=>[200,[{id:1,name:'Banana'},{id:2,name:'Max'}]]],['GET','/dogs/1',()=>[200,{id:1,name:'Banana',age:4,treats:P.t}]],['GET','/dogs/7',()=>[404,{error:'No dog with number 7'}]],['POST','/dogs/1/treats',()=>{P.t++;return [201,{id:1,name:'Banana',treats:P.t}]}]];
+const CODES={200:'200 OK: here you go!',201:'201 Created: done!',404:'404 Not Found: no such thing'};
+function request(i){
+  const [m,p,f]=API[i],[c,body]=f();P.last=i;
+  $('#p-req').textContent=`${m} https://pets.example${p}`;
+  const ch=$('#p-code');ch.hidden=false;ch.textContent=CODES[c];ch.className='chip '+(c<300?'c2':'c4');
+  $('#p-body').textContent=JSON.stringify(body,null,2);
+  const fx=$$('#play .fx');P.tm.forEach(clearTimeout);P.tm=[];fx.forEach(x=>x.classList.remove('on'));
+  if(reduced())return;
+  [0,1,2,1,0].forEach((k,j)=>P.tm.push(setTimeout(()=>{fx.forEach(x=>x.classList.remove('on'));fx[k].classList.add('on')},j*260)));
+  P.tm.push(setTimeout(()=>fx.forEach(x=>x.classList.remove('on')),5*260+300));
+}
+
+// ---------- reading aloud
+let TTS=null,speaking=null;
+if(!('speechSynthesis' in window))document.documentElement.classList.add('nosay');
+function setRd(b,on){b.setAttribute('aria-pressed',String(on));b.textContent=on?'Stop reading':'Read to me'}
+function sayStop(){if(TTS){try{TTS.stop()}catch(e){}}if('speechSynthesis' in window)speechSynthesis.cancel();if(speaking)setRd(speaking,false);speaking=null}
+function say(text,b){
+  if(speaking===b){sayStop();return}
+  sayStop();speaking=b;setRd(b,true);
+  const fin=()=>{if(speaking===b){speaking=null;setRd(b,false)}};
+  if(TTS)TTS.speak(text.slice(0,2000),{rate:.92}).then(fin,fin);
+  else if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(text);u.rate=.9;u.onend=u.onerror=fin;speechSynthesis.speak(u)}
+  else fin();
+}
+function cardText(card){return [titleOf(card)+'.',...$$('.say li',card).map(e=>e.textContent),...$$('.what,.task',card).map(e=>e.textContent)].map(s=>s.trim()).join(' ')}
+
+// ---------- help from Banana (Claude inside the Claude app, a copied question elsewhere)
+let SAMPLE=null;
+const STYLE='You are Banana, a kind golden dog who helps a grown-up beginner learn software engineering basics: Python, APIs, databases and testing. Explain it the way you would to a 10-year-old who finds reading hard. Rules: plain text only, no markdown, no headings, no bullet symbols. Short sentences, under 12 words each. Everyday words. If you must use a tech word, explain it right away. At most 8 short lines, one idea per line. Be warm and calm, never silly. If code is needed, show at most 5 short lines of it, each on its own line.';
+const tidy=t=>String(t||'').replace(/```[a-z]*\n?/gi,'').replace(/\*\*|__/g,'').replace(/^#+\s*/gm,'').replace(/`/g,'');
+function helpBubble(hb){hb.hidden=false;hb.innerHTML=`<span class="bf">${FACE}</span><div class="hbb"><p class="ht"></p><div class="bar"><button type="button" class="btn rd" aria-pressed="false">Read to me</button><button type="button" class="btn" data-x>Close</button></div></div>`;return $('.ht',hb)}
+async function ask(hb,prompt){
+  if(!SAMPLE){const p=helpBubble(hb);const ok=await copy(prompt);p.textContent=ok?'I copied a question for Claude. Open Claude, paste it (Ctrl+V, or Cmd+V on a Mac) and send it.':"I couldn't copy. Ask Claude: explain this like I'm 10, in short sentences.";return}
+  const p=helpBubble(hb);p.textContent='Banana is thinking…';
+  if(hb._c)hb._c.abort();const c=new AbortController();hb._c=c;
+  try{const r=await SAMPLE(prompt,{signal:c.signal,onText:({text})=>{p.textContent=tidy(text)}});p.textContent=tidy(r.text)}
+  catch(e){if(c.signal.aborted)return;
+    if(e&&e.code==='not_granted'){SAMPLE=null;p.textContent='Help from Claude is turned off here. Press Ask for help again to copy a question instead.'}
+    else p.textContent=e&&e.code==='rate_limited'?'Banana needs a short rest. Try again in a minute.':"Banana couldn't answer right now. Try again."}
+}
+function askBox(box){
+  const ta=$('textarea',box),card=box.closest('.ls,.ch'),title=card?titleOf(card):'Code',task=card&&box.dataset.mode==='ex'?(($('.task',card)||{}).textContent||''):'';
+  const out=$('.res',box).hidden?'':$('.out',box).textContent,fb=$('.res .fb',box),bad=!fb.hidden&&!fb.classList.contains('pass');
+  const prompt=`${STYLE}\n\nCard: ${title}\n${task?`The exercise: ${task}\n`:''}\nTheir code:\n${ta.value}\n\n${out?`What came out when they ran it:\n${out}\n\n`:'They have not run it yet.\n\n'}${bad?`Banana's checker said: ${$('p',fb).textContent}\nSay what went wrong in simple words, and the one next thing to try. Give a hint, not the full fixed code.`:'Explain what this code does, line by line, in the simplest way.'}`;
+  ask($('.hb',box),prompt);
+}
+
+// ---------- events
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.classList.contains('opt')){answer(b);return}
+  if(b.classList.contains('req')){request(+b.dataset.r);return}
+  if(b.classList.contains('rd')){const hb=b.closest('.hb');say(hb?$('.ht',hb).textContent:cardText(b.closest('.ls,.ch')),b);return}
+  if(b.hasAttribute('data-x')){const hb=b.closest('.hb');if(hb._c)hb._c.abort();hb.hidden=true;if(speaking&&hb.contains(speaking))sayStop();return}
+  if(b.hasAttribute('data-next')){const cur=b.closest('.ls,.ch');openItem(nextAfter(cur?cur.id:''),true);return}
+  if(b.dataset.tick){const id=b.dataset.tick;markDone(id,!S.done[id],!S.done[id]&&ITEMS.some(el=>el.id===id));return}
+  const box=b.closest('.code');if(!box||!b.dataset.a)return;
+  const ta=$('textarea',box);
+  switch(b.dataset.a){
+    case 'run':go(box,false);break;
+    case 'check':go(box,true);break;
+    case 'stop':stopPy();break;
+    case 'reset':ta.value=ta.dataset.orig;delete S.code[box.dataset.key];saveLocal();fit(ta);$('.res',box).hidden=true;const w=$('.solw',box);if(w)w.hidden=true;ta.focus();break;
+    case 'copy':copy(ta.value);break;
+    case 'help':askBox(box);break;
+    case 'show':{const w=$('.solw',box);if(w){w.hidden=false;w.scrollIntoView({block:'nearest',behavior:reduced()?'auto':'smooth'})}break}
+    case 'use':{const s=$('.solw .sol',box);if(s){ta.value=s.textContent;S.code[box.dataset.key]=ta.value;saveLocal();fit(ta);ta.focus()}break}
+  }
+});
+$('#p-check').addEventListener('click',()=>{
+  const fb=$('#p-fb');
+  if(P.t<5)fbInto(fb,'fail',`Almost! Banana has ${P.t} treats. Press Give dog 1 a treat until there are 5.`);
+  else if(P.last!==1)fbInto(fb,'fail','Almost! Now press Show dog 1. Look at the treats in the response.');
+  else{fbInto(fb,'pass','Yes! You sent requests and read the responses. Banana got a treat.','<button type="button" class="btn pri" data-next>Next card</button>');if(!S.done['api-1'])markDone('api-1',true,true)}
+});
+$('#p-reset').addEventListener('click',()=>{P.t=3;P.last=-1;$('#p-req').textContent='Press a button above.';$('#p-code').hidden=true;$('#p-body').textContent='Nothing yet.';$('#p-fb').hidden=true});
+$('#fq-again').addEventListener('click',()=>{$$('.fq .quiz').forEach(q=>delete S.quiz[q.dataset.q]);save();renderAll();$('#score').scrollIntoView({block:'center',behavior:reduced()?'auto':'smooth'})});
+$('#nx').addEventListener('click',()=>{const nx=ITEMS.find(el=>!S.done[el.id]);if(nx)openItem(nx,true);else $('#project').scrollIntoView({block:'start',behavior:reduced()?'auto':'smooth'})});
+$('#big').addEventListener('click',()=>{S.big=!S.big;applyBig();saveLocal()});
+function applyBig(){document.documentElement.classList.toggle('big',S.big);$('#big').setAttribute('aria-pressed',String(S.big))}
+$('#ask').addEventListener('submit',ev=>{ev.preventDefault();const q=$('#ask-q').value.trim();if(!q){$('#ask-q').focus();return}ask($('#ask-a'),`${STYLE}\n\nTheir question:\n${q}`)});
+document.addEventListener('input',e=>{const ta=e.target;if(ta.matches&&ta.matches('.code textarea')){fit(ta);const k=ta.closest('.code').dataset.key;if(ta.value===ta.dataset.orig)delete S.code[k];else S.code[k]=ta.value;saveDraft()}});
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('.code textarea'))e.target.dataset.esc=''});
+document.addEventListener('keydown',e=>{
+  const ta=e.target;if(!(ta instanceof HTMLTextAreaElement)||!ta.closest('.code'))return;
+  const box=ta.closest('.code');
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(box.dataset.mode!=='home')go(box,false);return}
+  if(e.key==='Escape'){ta.dataset.esc='1';return}
+  if(e.key==='Tab'&&!e.shiftKey&&ta.dataset.esc!=='1'){e.preventDefault();ta.setRangeText('    ',ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(e.key==='Enter'&&!e.shiftKey&&!e.altKey){const s=ta.selectionStart,v=ta.value,ls=v.lastIndexOf('\n',s-1)+1,line=v.slice(ls,s),ind=(/^ */.exec(line)||[''])[0]+(/:\s*(#.*)?$/.test(line)?'    ':'');if(ind){e.preventDefault();ta.setRangeText('\n'+ind,s,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input',{bubbles:true}))}}
+});
+function fromHash(){const t=location.hash.slice(1)&&document.getElementById(location.hash.slice(1));if(t&&(t.classList.contains('ls')||t.classList.contains('ch'))){openItem(t,true);return true}return false}
+window.addEventListener('hashchange',fromHash);
+
+// ---------- boot
+$('#ava').innerHTML=pix(AVA);
+$$('[data-ic]').forEach(el=>{el.innerHTML=pix(IC[el.dataset.ic]||IC.star)});
+$$('.bf').forEach(el=>{el.innerHTML=FACE});
+const NC=['#fff1a8','#ffd3e2','#cdf3df','#e4d8ff','#cfe8ff','#ffe0c2'],ROT=[-2,1.6,-1,2.3,-1.7,.8],TAPE=['#f39ab9','#9ad3f5','#ffd45c','#c9a7ff'];
+$$('#wordlist li').forEach((li,i)=>{li.style.setProperty('--nc',NC[i%6]);li.style.setProperty('--rot',ROT[i%6]+'deg');li.style.setProperty('--tape',TAPE[i%4]);li.style.setProperty('--tr',((i%3-1)*3)+'deg')});
+$$('.code').forEach(setup);
+$$('.ls>.lb,.ch>.lb').forEach(lb=>{const d=document.createElement('div');d.className='bar';d.innerHTML='<button type="button" class="btn rd" aria-pressed="false">Read to me</button>';lb.prepend(d)});
+$$('.cmd').forEach(c=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Copy';b.addEventListener('click',()=>copy($('code',c).textContent));c.append(b)});
+paint();applyBig();
+if(!lsOK)$('#status').textContent="This browser can't save your progress. It will be gone when you close the page.";
+renderAll();
+if(!fromHash()){const nx=ITEMS.find(el=>!S.done[el.id]);if(nx)openItem(nx,false)}
+cloud();
+(async()=>{try{if(window.claude&&typeof window.claude.use==='function'){const t=await window.claude.use('tts');if(t){TTS=t;document.documentElement.classList.remove('nosay')}}}catch(e){}})();
+(async()=>{try{if(window.claude&&typeof window.claude.use==='function'){const s=await window.claude.use('sample');if(s)SAMPLE=s}}catch(e){}})();
+}
+</script>
+</body>
+</html>
